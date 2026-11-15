@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_V1_0_0_BFHC01_ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT",
+  "remote_draft_created": false,
+  "zenodo_token_present": false,
+  "deposit_mode_note": "This file is a validated local Zenodo REST API dataset deposit draft (POST /api/deposit/depositions payload under the 'metadata' key, cleanly separated from the verified local upload file manifest in 'local_upload_files_manifest'). Both upload archives have been built and SHA-256 verified on local disk in KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/fbench_dataset/.",
+  "metadata": {
+    "title": "F_Bench: A Post-2023 Time-Split Protein-Ligand Docking Benchmark (1,512 Complexes, 976 MMseqs2 Clusters, Prepared Inputs and Evaluation Manifests)",
+    "upload_type": "dataset",
+    "version": "1.0.0-bfhc01",
+    "license": "CC-BY-4.0",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Düzgün, Zekeriya"
+      }
+    ],
+    "description": "F_Bench (v1.0.0-bfhc01) is a post-cutoff time-split protein-ligand redocking benchmark curated from RCSB Protein Data Bank entries released between release_from = 2023-06-01 and release_to = 2026-09-30 under the frozen F0 selection protocol (protocol_freeze.json & selector_final_frozen.py: method = X-RAY DIFFRACTION, resolution_max = 2.5 A, r_free_max = 0.3, rscc_min = 0.9, completeness = 1.0, formula_weight_min = 200, formula_weight_max = 800, heavy_max = 85, plinder_min_heavy = 5, plinder_min_c = 2, plinder_max_charge = 6, plinder_max_linker = 12, elements = [C, H, N, O, S, P, F, Cl, Br, I], distance = 4.0 A, cluster_cap = 3, sequence_identity = 0.3, coverage = 0.5, cov_mode = 0, ligand_tanimoto = 0.7 with fingerprint_bits = 2048 and fingerprint_radius = 2, total_min = 1000, new_target_min = 200, and PLINDER ligand_utils.py / artifacts_badlist.csv at commit a59a88668bdede857fc51ef5d3606eb0b0f25504). The full frozen panel comprises 1,512 protein-ligand complexes across 976 MMseqs2 30% sequence-identity clusters (4,536 3-seed task slots; 1,015 unique full InChIKeys and 1,004 unique InChIKey connectivity blocks), with 1,478 primary complexes (956 clusters; 4,434 primary 3-seed task slots) after excluding 34 large-receptor (>1,200 Boltz-2 token) complexes. Under the frozen F1/F2 receptor/ligand preparation gate, 1,396 complexes (4,188 3-seed tasks: 4,086 primary + 102 non-primary) yield complete prepared docking inputs, while 116 complexes (348 task slots) are explicitly accounted for across 8 deterministic upstream preparation-gate status codes. This deposit provides (1) all frozen F_Bench curation manifests, selection ledgers, cluster assignments, denominator/multiplicity tables, 116-case preparation failure accounting, P4 stereochemical audit CSVs, and RCSB PDB reconstruction scripts, and (2) the complete archive of prepared docking inputs (receptor.pdb, query.sdf, box.json, kristal_ligand.sdf; 5,584 files) for all 1,396 runnable complexes.",
+    "keywords": [
+      "protein-ligand docking",
+      "molecular docking benchmark",
+      "time-split benchmark",
+      "F_Bench",
+      "KITE3",
+      "PoseBusters",
+      "MMseqs2 clustering"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zduzgun/KITE3",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  },
+  "local_upload_files_manifest": [
+    {
+      "filename": "fbench-v1.0.0-bfhc01-manifests-curation-and-reconstruction.zip",
+      "local_staging_relative_path": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/fbench_dataset/fbench-v1.0.0-bfhc01-manifests-curation-and-reconstruction.zip",
+      "compressed_bytes": 2704742,
+      "compressed_mb": 2.58,
+      "uncompressed_bytes": 27303412,
+      "member_count": 45,
+      "sha256": "0fc4194c1382cb64d59d35224f1361fcb39e027064e9cdcb21d5ba820ef9e273",
+      "description": "Frozen F_Bench manifests (BFHC01_FROZEN_PANEL_MANIFEST.json, BFHC01_FROZEN_PANEL_MANIFEST_PORTABLE.json, BENCH_F_MANIFEST.json), F0/F1/F2 protocol freezes, 1,515-row selection ledger (selected.jsonl), selector_final_frozen.py, 116-complex preparation failure categorization, multiplicity/denominator tables, K06/P4 stereochemical audit CSVs, and RCSB PDB deterministic reconstruction scripts."
+    },
+    {
+      "filename": "fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz",
+      "local_staging_relative_path": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/fbench_dataset/fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz",
+      "compressed_bytes": 119141710,
+      "compressed_mb": 113.62,
+      "uncompressed_complex_files_bytes": 548958764,
+      "uncompressed_complex_files_mb": 523.53,
+      "runnable_complexes_bundled": 1396,
+      "verified_complex_files_count": 5584,
+      "total_archive_members": 5587,
+      "sha256": "fc587bbda74ccd06b88ec2cae1972cb4a2523ad582557434665d09b872b630b9",
+      "description": "Complete prepared complex inputs (<PDB_ID>/{receptor.pdb,query.sdf,box.json,kristal_ligand.sdf}) for all 1,396 runnable F_Bench complexes, verified 100% against BFHC01_FROZEN_PANEL_MANIFEST.json."
+    }
+  ],
+  "f0_frozen_selection_thresholds": {
+    "source_capsule_member": "02_prep_and_evaluators/f0_protocol/protocol_freeze.json",
+    "plinder_static_sources_commit": "a59a88668bdede857fc51ef5d3606eb0b0f25504",
+    "thresholds": {
+      "cluster_cap": 3,
+      "completeness": 1.0,
+      "cov_mode": 0,
+      "coverage": 0.5,
+      "distance": 4.0,
+      "elements": [
+        "C",
+        "H",
+        "N",
+        "O",
+        "S",
+        "P",
+        "F",
+        "Cl",
+        "Br",
+        "I"
+      ],
+      "fingerprint_bits": 2048,
+      "fingerprint_radius": 2,
+      "formula_weight_max": 800,
+      "formula_weight_min": 200,
+      "heavy_max": 85,
+      "ligand_tanimoto": 0.7,
+      "method": "X-RAY DIFFRACTION",
+      "new_target_min": 200,
+      "plinder_max_charge": 6,
+      "plinder_max_linker": 12,
+      "plinder_min_c": 2,
+      "plinder_min_heavy": 5,
+      "r_free_max": 0.3,
+      "release_from": "2023-06-01",
+      "release_to": "2026-09-30",
+      "resolution_max": 2.5,
+      "rscc_min": 0.9,
+      "sequence_identity": 0.3,
+      "total_min": 1000
+    }
+  },
+  "fbench_denominator_summary": {
+    "full_panel_complexes": 1512,
+    "full_panel_mmseqs2_clusters": 976,
+    "full_panel_3seed_task_slots": 4536,
+    "primary_panel_complexes": 1478,
+    "primary_panel_mmseqs2_clusters": 956,
+    "primary_panel_3seed_task_slots": 4434,
+    "boltz2_gt1200_token_excluded_complexes": 34,
+    "common94_excluded_complexes": 1447,
+    "common94_excluded_mmseqs2_clusters": 941,
+    "runnable_prepared_complexes": 1396,
+    "runnable_3seed_tasks_total": 4188,
+    "runnable_3seed_tasks_primary": 4086,
+    "runnable_3seed_tasks_non_primary": 102,
+    "non_runnable_prep_gate_complexes": 116,
+    "non_runnable_prep_gate_breakdown": {
+      "E_QUERY_MACROCYCLE_SCOPE": 37,
+      "E_ENGINE_REJECTED": 25,
+      "E_PDB_FORMAT": 23,
+      "E_PREP_RECEPTOR_TYPING": 21,
+      "E_STEREO": 5,
+      "E_PREP_RECEPTOR_SELECTION": 3,
+      "E_PREP_PDBFIXER": 1,
+      "E_PREP_QUERY": 1
+    },
+    "unique_full_inchikeys_across_1512": 1015,
+    "unique_inchikey_connectivity_blocks_across_1512": 1004
+  }
+}

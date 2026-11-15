@@ -1,0 +1,1456 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_V1_0_0_BFHC01_ZENODO_MANUSCRIPT_REPRODUCIBILITY_DEPOSIT_DRAFT",
+  "remote_draft_created": false,
+  "zenodo_token_present": false,
+  "deposit_mode_note": "This file is a validated local Zenodo REST API deposit draft (POST /api/deposit/depositions payload under the 'metadata' key, cleanly separated from the structural cross-links and cold-verified anchor manifest below) for the third record in the KITE3 3-record Zenodo deposit architecture: the Complete Manuscript Reproducibility Bundle staged in KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/MANUSCRIPT_REPRODUCIBILITY/.",
+  "metadata": {
+    "title": "KITE3: Complete V9 Manuscript Reproducibility Bundle (7-Layer Measured Predictions, Per-Task Metrics, Frozen Boltz-2 MSAs, Statistical Replay Capsule, and Figure Sources)",
+    "upload_type": "dataset",
+    "version": "1.0.0-bfhc01",
+    "license": "CC-BY-4.0",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Düzgün, Zekeriya"
+      }
+    ],
+    "description": "Complete manuscript reproducibility deposit for KITE3 (v1.1.0-bfhc01) supporting both Path-1 reproduction (exact regeneration of all manuscript tables, cluster-bootstrap confidence intervals, exact McNemar contrasts, K06/P4 stereochemical audits, 10GW worked arithmetic trace, and publication figures Fig 2-6 and Supp Fig S1-S4 directly from archived measured data with zero GPU/docking runs) and Path-2 reproduction (re-running computational evaluations from prepared inputs, frozen code/binaries, and pinned third-party comparators). Organized across the 7-layer reproducibility taxonomy (upstream_raw_public_downloads, prepared_inputs, model_weights, model_input_intermediates, predictions, task_metrics, plotted_aggregates), this deposit bundles the sealed 190-file V9 Reproducibility Capsule (KITE3_BFHC01_V9_Reproducibility_Capsule.zip), External-60 prepared inputs (60 complexes x 3 seeds [42, 142, 242] = 180 unique complex-seed tasks; 720 KITE3 2x2 method-task evaluation slots = 360 Stage-1 native docking executions + 360 Stage-2 GNINA --score_only pool rescores, plus 3 selected historical baseline column groups VINA, QVINA2, KITE3_R8B = 540 baseline cells; 1,260 total method-task cells in wide EXTERNAL60_PER_TASK_TABLE.csv), Figure 6 (9VMC) ChimeraX overlays/sessions and 8-arm poses, R06 96-task controlled speed telemetry (fixed seed 20261201) and R07 stage logs, DEV-271 (CASF-2016 seen-DEV C22) input hash pins (271 complexes x 3 seeds [2026, 2027, 2028] = 813 blocks across 4 strict connected-component outer GroupKFold folds with validation block counts 768 / 15 / 15 / 15) and OOF/ablation tables (without redistributing restricted CASF/PDBbind coordinates), F_Bench 8-arm measured docked poses and scores (seeds [20261201, 20261202, 20261203]), the original frozen Boltz-2 MSA archive (MANUSCRIPT_REPRODUCIBILITY/kite_benchf_msas.tar.gz, 1,635,360,166 B, SHA-256 fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523, 2,503 members across 1,251 unique sequences, MSA_MANIFEST_SHA256.json 3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2) and Boltz-2 input/protocol package (boltz_colab_package.tar.gz), and V9 analysis/figure generation sources.",
+    "keywords": [
+      "protein-ligand docking",
+      "computational reproducibility",
+      "KITE3",
+      "F_Bench",
+      "External-60",
+      "GNINA CNN rescoring",
+      "PoseBusters"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zduzgun/KITE3",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  },
+  "seven_layer_reproducibility_taxonomy": [
+    "upstream_raw_public_downloads",
+    "prepared_inputs",
+    "model_weights",
+    "model_input_intermediates",
+    "predictions",
+    "task_metrics",
+    "plotted_aggregates"
+  ],
+  "structural_cross_links": {
+    "master_reproduction_guide": "REPRODUCE.md",
+    "reproduction_map_json": "DATA_AND_RESULT_REPRODUCTION_MAP.json",
+    "reproduction_map_md": "DATA_AND_RESULT_REPRODUCTION_MAP.md",
+    "third_party_lock_json": "reproducibility/THIRD_PARTY_MODELS_AND_DATASETS_LOCK.json",
+    "third_party_lock_md": "reproducibility/THIRD_PARTY_MODELS_AND_DATASETS_LOCK.md",
+    "staged_bundle_directory": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/MANUSCRIPT_REPRODUCIBILITY",
+    "staged_bundle_index_json": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/MANUSCRIPT_REPRODUCIBILITY/MANUSCRIPT_REPRODUCIBILITY_INDEX.json",
+    "staged_bundle_index_md": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/MANUSCRIPT_REPRODUCIBILITY/MANUSCRIPT_REPRODUCIBILITY_INDEX.md",
+    "companion_software_deposit_draft": "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json",
+    "companion_fbench_dataset_deposit_draft": "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json"
+  },
+  "cold_verified_anchor_artifacts": {
+    "kite3_bfhc01_v9_reproducibility_capsule_zip": {
+      "filename": "KITE3_BFHC01_V9_Reproducibility_Capsule.zip",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_V9_Reproducibility_Capsule.zip",
+      "category": "archive_or_deliverable",
+      "size_bytes": 5743329,
+      "sha256": "a7bd53f36981a4236ca842434f2e6357cad553a084f849bbd60b8b2de6cd20f6",
+      "taxonomy_layers": [
+        "task_metrics",
+        "plotted_aggregates",
+        "model_weights",
+        "prepared_inputs"
+      ],
+      "member_count": 190
+    },
+    "v9_manuscript_analysis_and_figure_sources_zip": {
+      "filename": "v9-manuscript-analysis-and-figure-sources.zip",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/v9-manuscript-analysis-and-figure-sources.zip",
+      "category": "archive_or_deliverable",
+      "size_bytes": 24889884,
+      "sha256": "03adfb47871844918579b206c0621dd6c20012ce294afe36bd7511caf3994a40",
+      "taxonomy_layers": [
+        "plotted_aggregates",
+        "task_metrics"
+      ],
+      "member_count": 138
+    },
+    "kite3_bfhc01_v9_latex_ve_r_kaynak_zip": {
+      "filename": "KITE3_BFHC01_V9_LaTeX_ve_R_Kaynak.zip",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_V9_LaTeX_ve_R_Kaynak.zip",
+      "category": "archive_or_deliverable",
+      "size_bytes": 38173275,
+      "sha256": "9cc192ea5b844b936550f89439ea8e3e798975a88e16e7c1e8e00766d55ec1e7",
+      "taxonomy_layers": [
+        "plotted_aggregates",
+        "task_metrics"
+      ],
+      "member_count": 186,
+      "compile_command": "cd V9_LaTeX && tectonic -X compile main.tex"
+    },
+    "kite3_bfhc01_turkce_makale_v9_pdf": {
+      "filename": "KITE3_BFHC01_Turkce_Makale_V9.pdf",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_Turkce_Makale_V9.pdf",
+      "category": "archive_or_deliverable",
+      "size_bytes": 3655491,
+      "sha256": "1f577788539799f7a10f0d59024c13ead13c8aa631e7f03a040bb6b57f635082",
+      "taxonomy_layers": [
+        "plotted_aggregates"
+      ]
+    },
+    "kite3_bfhc01_turkce_makale_v9_docx": {
+      "filename": "KITE3_BFHC01_Turkce_Makale_V9.docx",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_Turkce_Makale_V9.docx",
+      "category": "archive_or_deliverable",
+      "size_bytes": 3580180,
+      "sha256": "cccba0325a67543ed84b5eb58526fd681633f5b76ac77cf2740cb2a6cdba4ab7",
+      "taxonomy_layers": [
+        "plotted_aggregates"
+      ]
+    },
+    "9vmc_v1_0_0_bfhc01_eight_arms_poses_and_fig6_assets_tar_gz": {
+      "filename": "9vmc-v1.0.0-bfhc01-eight-arms-poses-and-fig6-assets.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/9vmc-v1.0.0-bfhc01-eight-arms-poses-and-fig6-assets.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 31620463,
+      "sha256": "66a2a8827ced8b77a44f6864114a4ccb9c1a8e3c8cbd43913e685ffadc1c930e",
+      "taxonomy_layers": [
+        "predictions",
+        "prepared_inputs",
+        "task_metrics",
+        "plotted_aggregates"
+      ]
+    },
+    "external60_v1_0_0_bfhc01_prepared_inputs_60_tar_gz": {
+      "filename": "external60-v1.0.0-bfhc01-prepared-inputs-60.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-prepared-inputs-60.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 10165702,
+      "sha256": "9fafa70a0436ccad0d71630ab2651a8f578b1c1916b94b869a6015053f47c6ff",
+      "taxonomy_layers": [
+        "prepared_inputs"
+      ]
+    },
+    "external60_v1_0_0_bfhc01_measured_poses_and_scores_tar_gz": {
+      "filename": "external60-v1.0.0-bfhc01-measured-poses-and-scores.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-measured-poses-and-scores.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 194422907,
+      "sha256": "4e6afaea62d46724694f7e103765cd99cbfa727c3a9427f981a88c3bee411414",
+      "taxonomy_layers": [
+        "predictions",
+        "task_metrics"
+      ]
+    },
+    "external60_v1_0_0_bfhc01_prenms_traces_tar_gz": {
+      "filename": "external60-v1.0.0-bfhc01-prenms-traces.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-prenms-traces.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 141733209,
+      "sha256": "7c56643905729f959a30d1c1a307a2583c1251e7312db9850389be3c248ab7a7",
+      "taxonomy_layers": [
+        "model_input_intermediates"
+      ]
+    },
+    "boltz_colab_package_tar_gz": {
+      "filename": "boltz_colab_package.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/boltz_colab_package.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 1057582,
+      "sha256": "9ce684d4a2f04dcfcb9b77b3be9e9321773425bdd060ccaf37b5182621d02763",
+      "taxonomy_layers": [
+        "model_input_intermediates",
+        "prepared_inputs"
+      ]
+    },
+    "kite_benchf_msas_tar_gz": {
+      "filename": "kite_benchf_msas.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/kite_benchf_msas.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 1635360166,
+      "sha256": "fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523",
+      "taxonomy_layers": [
+        "model_input_intermediates"
+      ],
+      "member_count": 2503,
+      "unique_sequences_count": 1251,
+      "msa_manifest_sha256": "3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2"
+    },
+    "boltz2_v1_0_0_bfhc01_msa_provenance_and_k24_aligned_poses_tar_gz": {
+      "filename": "boltz2-v1.0.0-bfhc01-msa-provenance-and-k24-aligned-poses.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/boltz2-v1.0.0-bfhc01-msa-provenance-and-k24-aligned-poses.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 56732697,
+      "sha256": "53b91db822aa829f630598d514ef10af501ba335faf0f9da663f47da9a269bdc",
+      "taxonomy_layers": [
+        "predictions",
+        "model_input_intermediates",
+        "task_metrics"
+      ]
+    },
+    "dev271_v1_0_0_bfhc01_oof_ablation_and_input_pins_tar_gz": {
+      "filename": "dev271-v1.0.0-bfhc01-oof-ablation-and-input-pins.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/dev271-v1.0.0-bfhc01-oof-ablation-and-input-pins.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 58694856,
+      "sha256": "d89e14921f183ceb451dd7f650f13475e8dc7126122a78a7422a71256a483066",
+      "taxonomy_layers": [
+        "task_metrics",
+        "plotted_aggregates",
+        "model_input_intermediates"
+      ]
+    },
+    "r06_speed96_v1_0_0_bfhc01_raw_telemetry_and_logs_tar_gz": {
+      "filename": "r06-speed96-v1.0.0-bfhc01-raw-telemetry-and-logs.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/r06-speed96-v1.0.0-bfhc01-raw-telemetry-and-logs.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 163513032,
+      "sha256": "dcc5dbb2b1faa2075dfbe52c459f03b4953c9835df810293ea6213c7f5c99c88",
+      "taxonomy_layers": [
+        "predictions",
+        "task_metrics"
+      ]
+    },
+    "r06_speed96_v1_0_0_bfhc01_prenms_traces_tar_gz": {
+      "filename": "r06-speed96-v1.0.0-bfhc01-prenms-traces.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/r06-speed96-v1.0.0-bfhc01-prenms-traces.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 153035973,
+      "sha256": "14be4f2f75f3d0a7e9b9c0a945e38a5a3d3ed0e43dd4c3e5f2797960282afcd3",
+      "taxonomy_layers": [
+        "model_input_intermediates"
+      ]
+    },
+    "fbench_v1_0_0_bfhc01_docked_ligands_and_sonuclar_3seed_tar_gz": {
+      "filename": "fbench-v1.0.0-bfhc01-docked-ligands-and-sonuclar-3seed.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-docked-ligands-and-sonuclar-3seed.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 55213341,
+      "sha256": "b74d6b74a6e5b8b4d7d5e1e7471a54ba4f9fc14ce524804f6e073f0f5b98279d",
+      "taxonomy_layers": [
+        "predictions",
+        "task_metrics"
+      ]
+    },
+    "fbench_v1_0_0_bfhc01_kite3_arm_a_and_c1_3seed_poses_and_scores_tar_gz": {
+      "filename": "fbench-v1.0.0-bfhc01-kite3-arm-a-and-c1-3seed-poses-and-scores.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-arm-a-and-c1-3seed-poses-and-scores.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 410764214,
+      "sha256": "71f42b3b5beb278ef088e339e92d6a98a66573d43f751de65a672ff5f7beb20f",
+      "taxonomy_layers": [
+        "predictions",
+        "task_metrics"
+      ]
+    },
+    "fbench_v1_0_0_bfhc01_kite3_arm_a_3seed_prenms_pools_tar_gz": {
+      "filename": "fbench-v1.0.0-bfhc01-kite3-arm-a-3seed-prenms-pools.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-arm-a-3seed-prenms-pools.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 1492680140,
+      "sha256": "231755a6fa87642bbc799b73b43a20cd4a1b1dd989f5922d241a501be9c9986a",
+      "taxonomy_layers": [
+        "model_input_intermediates",
+        "predictions"
+      ]
+    },
+    "fbench_v1_0_0_bfhc01_kite3_c1_3seed_prenms_pools_tar_gz": {
+      "filename": "fbench-v1.0.0-bfhc01-kite3-c1-3seed-prenms-pools.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-c1-3seed-prenms-pools.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 1496709438,
+      "sha256": "592aff843f525396e5be90d4e858718ed32581c25ab2691f526d0905b6b896fa",
+      "taxonomy_layers": [
+        "model_input_intermediates",
+        "predictions"
+      ]
+    },
+    "truba_runs_4188_poses_and_telemetry_tar_gz": {
+      "filename": "truba_runs_4188_poses_and_telemetry.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/truba_runs_4188_poses_and_telemetry.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 1160208577,
+      "sha256": "6a34b5978d24b7b9b95d806ab48f4814531c1842d36b79b71ca66b04b4be4055",
+      "taxonomy_layers": [
+        "predictions",
+        "task_metrics"
+      ]
+    },
+    "fbench_v1_0_0_bfhc01_comparator_raw_outputs_05_ham_ciktilar_tar_gz": {
+      "filename": "fbench-v1.0.0-bfhc01-comparator-raw-outputs-05-ham-ciktilar.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-comparator-raw-outputs-05-ham-ciktilar.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 659007173,
+      "sha256": "428464410103f33687101e94a8ec907cbdf7411dc9031cdca097142ec46915bf",
+      "taxonomy_layers": [
+        "predictions",
+        "model_input_intermediates",
+        "task_metrics"
+      ]
+    },
+    "poses_bench_f_1396_all_engines_tar_gz": {
+      "filename": "poses_bench_f_1396_all_engines.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/poses_bench_f_1396_all_engines.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 18562471,
+      "sha256": "25e6acccfad678dfb4cb5b07f6af68512d95b3af464cd0f8fdadf7648e447065",
+      "taxonomy_layers": [
+        "predictions"
+      ]
+    },
+    "fbench_v1_0_0_bfhc01_upstream_rcsb_raw_downloads_tar_gz": {
+      "filename": "fbench-v1.0.0-bfhc01-upstream-rcsb-raw-downloads.tar.gz",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-upstream-rcsb-raw-downloads.tar.gz",
+      "category": "archive_or_deliverable",
+      "size_bytes": 3793776930,
+      "sha256": "8131fc5c82a0847e0dfb7c54847cd5a1e68ea8645447db91064bf6dfc8cc444c",
+      "taxonomy_layers": [
+        "upstream_raw_public_downloads"
+      ],
+      "member_count": 15913,
+      "uncompressed_bytes": 3942233612,
+      "fbench_upstream_selector_rows": 1515,
+      "fbench_frozen_panel_complexes": 1512
+    },
+    "fbench_raw_outputs_cold_inventory_json": {
+      "filename": "FBENCH_RAW_OUTPUTS_COLD_INVENTORY.json",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/FBENCH_RAW_OUTPUTS_COLD_INVENTORY.json",
+      "category": "index_or_manifest",
+      "size_bytes": 10742,
+      "sha256": "6619355bf801a887431bd134c1d96a31650156473591b6da98556be82de0b556",
+      "taxonomy_layers": [
+        "upstream_raw_public_downloads",
+        "predictions",
+        "model_input_intermediates",
+        "task_metrics"
+      ]
+    },
+    "manuscript_reproducibility_index_json": {
+      "filename": "MANUSCRIPT_REPRODUCIBILITY_INDEX.json",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/MANUSCRIPT_REPRODUCIBILITY_INDEX.json",
+      "category": "index_or_manifest",
+      "size_bytes": 35910,
+      "sha256": "7033ee12977880b4b3d6affab1e943286f2a4816edfc0f403af859e986ad3db9",
+      "taxonomy_layers": [
+        "upstream_raw_public_downloads",
+        "prepared_inputs",
+        "model_weights",
+        "model_input_intermediates",
+        "predictions",
+        "task_metrics",
+        "plotted_aggregates"
+      ]
+    },
+    "manuscript_reproducibility_index_md": {
+      "filename": "MANUSCRIPT_REPRODUCIBILITY_INDEX.md",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/MANUSCRIPT_REPRODUCIBILITY_INDEX.md",
+      "category": "index_or_manifest",
+      "size_bytes": 10918,
+      "sha256": "a5611883d52dea5386c37a645889979814c6ec36c3065fbbe30a26c65859b268",
+      "taxonomy_layers": [
+        "upstream_raw_public_downloads",
+        "prepared_inputs",
+        "model_weights",
+        "model_input_intermediates",
+        "predictions",
+        "task_metrics",
+        "plotted_aggregates"
+      ]
+    },
+    "sha256sums": {
+      "filename": "SHA256SUMS",
+      "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/SHA256SUMS",
+      "category": "index_or_manifest",
+      "size_bytes": 2966,
+      "sha256": "d6277d3dd5500f11a34de100b9276b2368d56769f682e9ffb28f9e049640c6a7",
+      "taxonomy_layers": [
+        "upstream_raw_public_downloads",
+        "prepared_inputs",
+        "model_weights",
+        "model_input_intermediates",
+        "predictions",
+        "task_metrics",
+        "plotted_aggregates"
+      ]
+    },
+    "companion_fbench_manifests_zip": {
+      "filename": "fbench-v1.0.0-bfhc01-manifests-curation-and-reconstruction.zip",
+      "staged_bundle_relpath": "fbench_dataset/fbench-v1.0.0-bfhc01-manifests-curation-and-reconstruction.zip",
+      "category": "companion_fbench_dataset_archive",
+      "size_bytes": 2704742,
+      "sha256": "0fc4194c1382cb64d59d35224f1361fcb39e027064e9cdcb21d5ba820ef9e273",
+      "taxonomy_layers": [
+        "prepared_inputs",
+        "task_metrics"
+      ]
+    },
+    "companion_fbench_prepared_inputs_1396_targz": {
+      "filename": "fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz",
+      "staged_bundle_relpath": "fbench_dataset/fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz",
+      "category": "companion_fbench_dataset_archive",
+      "size_bytes": 119141710,
+      "sha256": "fc587bbda74ccd06b88ec2cae1972cb4a2523ad582557434665d09b872b630b9",
+      "taxonomy_layers": [
+        "prepared_inputs"
+      ]
+    },
+    "v9_content_final_json": {
+      "filename": "V9_CONTENT_FINAL.json",
+      "category": "canonical_v9_manuscript_values_reference",
+      "size_bytes": 333926,
+      "sha256": "76be2029ed10c5684435a392ac59d255e11772416656faeb52bd9fa08265f45d",
+      "taxonomy_layers": [
+        "plotted_aggregates"
+      ]
+    }
+  },
+  "prenms_candidate_pool_and_stage2_rescoring_bindings": {
+    "distinction_note": "Selected post-NMS top-10 poses (Layer 5: predictions) reproduce top-1/top-5/top-10 docking success and PoseBusters rates, but are NOT sufficient by themselves to reproduce pre-NMS pool recall (R_pool), four-stage funnel metrics (four_stage_funnel_v5.csv, oracle_and_topk_per_task_4188.csv), or Stage-2 full-pool GNINA v1.3.3 --score_only rescoring. Those require the full pre-NMS union candidate pools U_union (pre_nms_trace.json / pool_poses.sdf) under Layer 4 (model_input_intermediates).",
+    "layer4_model_input_intermediates_prenms_pools": {
+      "external60_prenms_pools": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-prenms-traces.tar.gz (141,733,209 B, SHA-256 7c56643905729f959a30d1c1a307a2583c1251e7312db9850389be3c248ab7a7; 60 complexes x 3 seeds [42, 142, 242] = 180 unique tasks per Stage-1 arm C1 and A = 360 full pre-NMS traces; pre_nms_trace.json present=360/absent=0, pool_poses.sdf present=360/absent=0)",
+      "r06_speed96_prenms_pools": "MANUSCRIPT_REPRODUCIBILITY/r06-speed96-v1.0.0-bfhc01-prenms-traces.tar.gz (153,035,973 B, SHA-256 14be4f2f75f3d0a7e9b9c0a945e38a5a3d3ed0e43dd4c3e5f2797960282afcd3; 96 controlled speed tasks at fixed seed 20261201; pre_nms_trace.json present=480/absent=0, pool_poses.sdf present=384/absent=0)",
+      "fbench_arm_a_3seed_prenms_pools": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-arm-a-3seed-prenms-pools.tar.gz (1,492,680,140 B, SHA-256 231755a6fa87642bbc799b73b43a20cd4a1b1dd989f5922d241a501be9c9986a; seeds [20261201, 20261202, 20261203], 4,188 runnable tasks; pre_nms_trace.json present=4,188/absent=0, pool_poses.sdf present=4,188/absent=0)",
+      "fbench_arm_c1_3seed_prenms_pools": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-c1-3seed-prenms-pools.tar.gz (1,496,709,438 B, SHA-256 592aff843f525396e5be90d4e858718ed32581c25ab2691f526d0905b6b896fa; seeds [20261201, 20261202, 20261203], 4,188 runnable tasks; pre_nms_trace.json present=4,188/absent=0, pool_poses.sdf present=4,188/absent=0)",
+      "truba_arm_a_3seed_poses_and_telemetry": "MANUSCRIPT_REPRODUCIBILITY/truba_runs_4188_poses_and_telemetry.tar.gz (1,160,208,577 B, SHA-256 6a34b5978d24b7b9b95d806ab48f4814531c1842d36b79b71ca66b04b4be4055; seeds [20261201, 20261202, 20261203], 4,188 tasks)"
+    },
+    "layer5_predictions_selected_top10_poses": {
+      "fbench_selected_poses": [
+        "MANUSCRIPT_REPRODUCIBILITY/poses_bench_f_1396_all_engines.tar.gz (18,562,471 B, SHA-256 25e6acccfad678dfb4cb5b07f6af68512d95b3af464cd0f8fdadf7648e447065)",
+        "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-arm-a-and-c1-3seed-poses-and-scores.tar.gz (410,764,214 B, SHA-256 71f42b3b5beb278ef088e339e92d6a98a66573d43f751de65a672ff5f7beb20f)",
+        "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-docked-ligands-and-sonuclar-3seed.tar.gz (55,213,341 B, SHA-256 b74d6b74a6e5b8b4d7d5e1e7471a54ba4f9fc14ce524804f6e073f0f5b98279d)",
+        "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-comparator-raw-outputs-05-ham-ciktilar.tar.gz (659,007,173 B, SHA-256 428464410103f33687101e94a8ec907cbdf7411dc9031cdca097142ec46915bf)"
+      ],
+      "external60_selected_poses": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-measured-poses-and-scores.tar.gz (194,422,907 B, SHA-256 4e6afaea62d46724694f7e103765cd99cbfa727c3a9427f981a88c3bee411414)"
+    },
+    "dependent_manuscript_tables_and_workflows": [
+      "four_stage_funnel_v5.csv (R_pool, R_dedup, R_NMS, R_top10, R_top5, R_top1 across stages)",
+      "oracle_and_topk_per_task_4188.csv (per-task pre-NMS pool oracle ceiling and top-k RMSD)",
+      "Path-2 Stage-2 full-pool GNINA v1.3.3 --score_only rescoring (bfhc01_rust_nms_helper prepare-and-verify -> gnina --score_only -> bfhc01_rust_nms_helper select-b3)"
+    ]
+  },
+  "cohort_and_fold_accounting": {
+    "fbench_seed_accounting": {
+      "seeds": [
+        20261201,
+        20261202,
+        20261203
+      ],
+      "r06_controlled_speed_seed": 20261201,
+      "fixture_1a30_release_cli_smoke_seed": 20261201
+    },
+    "casf2016_seen_dev_c22_folds": {
+      "source_capsule_member": "03_task_tables_and_ledgers/casf271_dev/c22_fold_manifest.json",
+      "cv_scheme": "GroupKFold on strict (true sequence_identity >= 0.30 OR ecfp4_tanimoto >= 0.50) connected components with n_outer_folds = min(5, len(components))",
+      "n_complexes": 271,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "n_blocks": 813,
+      "n_connected_components": 4,
+      "n_folds": 4,
+      "validation_pdb_counts_by_fold": [
+        256,
+        5,
+        5,
+        5
+      ],
+      "validation_block_counts_by_fold": [
+        768,
+        15,
+        15,
+        15
+      ]
+    },
+    "external60_task_and_method_slot_accounting": {
+      "source_capsule_members": [
+        "03_task_tables_and_ledgers/external60/EXTERNAL60_PER_TASK_TABLE.csv",
+        "03_task_tables_and_ledgers/external60/FROZEN_EXTERNAL60_2X2_MANIFEST.json"
+      ],
+      "complexes_count": 60,
+      "seeds": [
+        42,
+        142,
+        242
+      ],
+      "seeds_per_complex": 3,
+      "unique_complex_seed_tasks": 180,
+      "wide_table_rows": 180,
+      "kite3_2x2_arms": [
+        "C1",
+        "A",
+        "C1_CNN",
+        "A_CNN"
+      ],
+      "kite3_2x2_method_task_evaluation_slots": 720,
+      "kite3_2x2_stage1_native_docking_executions": 360,
+      "kite3_2x2_stage2_gnina_score_only_pool_rescores": 360,
+      "wide_csv_historical_baseline_column_groups": [
+        "VINA",
+        "QVINA2",
+        "KITE3_R8B"
+      ],
+      "wide_csv_historical_baseline_method_task_cells": 540,
+      "wide_csv_total_method_column_groups": 7,
+      "wide_csv_total_method_task_cells": 1260
+    }
+  },
+  "environment_and_tool_version_reconciliation": {
+    "r_statistical_runtime": {
+      "historical_claimed_in_capsule_text": "R 4.5.2 (2025-10-31 ucrt, x86_64-w64-mingw32)",
+      "actual_probed_and_replay_verified": "R version 4.6.2 (2026-10-29 ucrt) with data.table 1.18.6.1 and jsonlite 2.0.0",
+      "reconciliation_note": "Capsule ENVIRONMENT_AND_TOOL_VERSIONS.json contained a clerical text string 'R 4.5.2 (2025-10-31 ucrt)', whereas the actual R runtime used in V6/V9 (verify_standalone_out_of_tree_v6.py) and live-verified via Rscript --vanilla analyse_v6.R (9 result files regenerated across 7,805 leaf cells with 0 mismatches) is R 4.6.2 (2026-10-29 ucrt) with data.table 1.18.6.1 and jsonlite 2.0.0."
+    },
+    "python_analysis_runtime": {
+      "historical_claimed_in_capsule_text": "Python 3.13.5 (numpy 2.3.1, scipy 1.16.0, pandas 2.3.1, matplotlib 3.10.3); F0 protocol_freeze.json recorded Python 3.13.15 (numpy 2.3.5, rdkit 2025.09.4, gemmi 0.7.5)",
+      "actual_probed_and_replay_verified": "Python 3.9+ portable standard-library CLI & table/stat verifiers; verified on Windows Python 3.12 / 3.13 and WSL2 Python 3.12.3"
+    },
+    "rust_compiler_toolchain": {
+      "historical_claimed_in_capsule_text": "rustc 1.99.1 (58cf8f9c3 2026-10-13), cargo 1.99.1 (f50f82742 2026-09-29), llvm 23.1.1, ziglang 0.15.2 (x86_64-pc-windows-gnu); earlier V6 summary text had a clerical string citing rustc 1.93.0",
+      "actual_probed_and_replay_verified": "rustc 1.99.1 (58cf8f9c3 2026-10-13) / cargo 1.99.1 (f50f82742 2026-09-29) verified via BUILD_PROVENANCE.json and static PE32+/ELF64 header inspection"
+    },
+    "wsl2_chemistry_and_posebusters": {
+      "historical_claimed_in_capsule_text": "Python 3.12.3, RDKit 2025.09.4, PoseBusters 0.6.5 (Ubuntu 24.04 LTS WSL2, Linux kernel 6.6.87.2-microsoft-standard-WSL2)",
+      "actual_probed_and_replay_verified": "Python 3.12.3, RDKit 2025.09.4, PoseBusters 0.6.5, Gemmi 0.7.5"
+    },
+    "gnina_cnn_rescorer": {
+      "historical_claimed_in_capsule_text": "GNINA 1.3.3 (master:6fe1ce2+, built Oct 22 2025), SHA-256 3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+      "actual_probed_and_replay_verified": "Official gnina.cuda12.8.static v1.3.3 release asset (2,056,131,000 B, SHA-256 3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172)"
+    },
+    "boltz2_cofolding_baseline": {
+      "historical_claimed_in_capsule_text": "Boltz-2 v2.2.1 (lockfile boltz_2.2.1.lock)",
+      "actual_probed_and_replay_verified": "Boltz-2 v2.2.1 archived predictions tested offline; frozen inputs/MSAs supplied_and_hash_verified in kite_benchf_msas.tar.gz (fcbe8e37...) and boltz_colab_package.tar.gz (9ce684d4...); fresh full-panel GPU inference not_independently_rerun during release packaging"
+    }
+  },
+  "external_prerequisite_gaps_and_classifications": {
+    "boltz2_fresh_inference_and_msa_status": {
+      "msa_archive_status": "Original frozen MSA archive supplied and SHA-256 verified in MANUSCRIPT_REPRODUCIBILITY/kite_benchf_msas.tar.gz (1,635,360,166 B, SHA-256 fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523, 2,503 members across 1,251 unique sequences, MSA_MANIFEST_SHA256.json 3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2)",
+      "inputs_and_msas_verification_status": "supplied_and_hash_verified",
+      "archived_prediction_evaluation_status": "tested",
+      "fresh_full_panel_gpu_inference_status": "not_independently_rerun",
+      "release_packaging_execution_boundary": "full Boltz-2 fresh GPU inference was not re-executed during release packaging",
+      "remaining_external_downloadable_prerequisites": [
+        "External Boltz-2 v2.2.1 Python package and CUDA GPU runtime (lockfile boltz_2.2.1.lock; not bundled inside git/software archives)",
+        "External Boltz-2 checkpoint weights (boltz2_conf.ckpt and boltz2_aff.ckpt; pinned downloadable prerequisites, not bundled inside git/software archives)"
+      ],
+      "offline_reproducible_today": "100% of Boltz-2 predicted 3D structures (.cif and .sdf), confidence JSONs, coordinate RMSD, K06/P4 stereochemistry (691 rescued tasks), PoseBusters evaluations, and manuscript tables/figures are fully reproducible offline from the bundled predictions and manifests (tested).",
+      "path2_fresh_inference_routes": [
+        "Exact historical MSA route (supplied_and_hash_verified inputs/MSAs): use the bundled MANUSCRIPT_REPRODUCIBILITY/kite_benchf_msas.tar.gz (1,635,360,166 B, SHA-256 fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523, 2,503 members across 1,251 unique sequences, MSA_MANIFEST_SHA256.json 3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2) + boltz_colab_package.tar.gz (1,057,582 B, SHA-256 9ce684d4a2f04dcfcb9b77b3be9e9321773425bdd060ccaf37b5182621d02763) with external Boltz-2 v2.2.1 CUDA GPU runtime and external boltz2_conf.ckpt weights (note: full Boltz-2 fresh GPU inference was not re-executed during release packaging).",
+        "Live server MSA recreation route: run bundled fetch_msas_wsl.sh on sequences_unique.fasta (1,251 unique sequences), subject to MMseqs2/ColabFold database-version drift relative to 2026-10-12."
+      ]
+    }
+  },
+  "staged_manuscript_reproducibility_bundle": {
+    "staged_directory": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/MANUSCRIPT_REPRODUCIBILITY",
+    "index_document_sha256": "7033ee12977880b4b3d6affab1e943286f2a4816edfc0f403af859e986ad3db9",
+    "sha256sums_manifest_sha256": "d6277d3dd5500f11a34de100b9276b2368d56769f682e9ffb28f9e049640c6a7",
+    "total_files_count": 27,
+    "archive_or_deliverable_files_count": 23,
+    "index_and_manifest_files_count": 4,
+    "archives_and_deliverables_total_bytes": 11609301030,
+    "total_bytes": 11609361566,
+    "v9_manuscript_source_and_compilation": {
+      "analysis_and_figure_subset_zip": "MANUSCRIPT_REPRODUCIBILITY/v9-manuscript-analysis-and-figure-sources.zip (24,889,884 B, SHA-256 03adfb47871844918579b206c0621dd6c20012ce294afe36bd7511caf3994a40, 138 members: R_V9/, make_v9_figures_all.py, PLOTTED_VALUES_V9.json, Figures 1-6, Supplementary Figures S1-S4, and TOC (11 visual deliverables))",
+      "complete_latex_and_r_source_zip": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_V9_LaTeX_ve_R_Kaynak.zip (38,173,275 B, SHA-256 9cc192ea5b844b936550f89439ea8e3e798975a88e16e7c1e8e00766d55ec1e7, 186 members including V9_LaTeX/main.tex, V9_LaTeX/references.bib, V9_LaTeX/images/*.pdf, R_V9/*, replay_v9_lineage_audit.py, V9_CLAIM_TOKEN_LINEAGE_AUDIT.json)",
+      "compiled_manuscript_pdf": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_Turkce_Makale_V9.pdf (3,655,491 B, SHA-256 1f577788539799f7a10f0d59024c13ead13c8aa631e7f03a040bb6b57f635082)",
+      "compiled_manuscript_docx": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_Turkce_Makale_V9.docx (3,580,180 B, SHA-256 cccba0325a67543ed84b5eb58526fd681633f5b76ac77cf2740cb2a6cdba4ab7)",
+      "relative_latex_compile_command": "cd V9_LaTeX && tectonic -X compile main.tex",
+      "latex_prerequisites_and_font_fallback": "Tectonic v2 CLI (-X compile, XeTeX + BibTeX + xdvipdfmx pipeline; or equivalent XeLaTeX + BibTeX TeX Live toolchain with fontspec, babel[turkish], amsmath, amssymb, graphicx, booktabs, longtable, microtype, natbib/unsrtnat, hyperref), references.bib (36 bibliography entries), and images/*.pdf (11 vector figures). main.tex uses \\IfFontExistsTF{Times New Roman}{\\setmainfont{Times New Roman}}{\\setmainfont{TeX Gyre Termes}} (falling back cleanly to TeX Gyre Termes on Linux/non-Windows hosts with minor font-metric/PDF byte differences as noted in tectonic_compile_final.log)."
+    },
+    "files": [
+      {
+        "filename": "KITE3_BFHC01_V9_Reproducibility_Capsule.zip",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_V9_Reproducibility_Capsule.zip",
+        "category": "archive_or_deliverable",
+        "size_bytes": 5743329,
+        "sha256": "a7bd53f36981a4236ca842434f2e6357cad553a084f849bbd60b8b2de6cd20f6",
+        "taxonomy_layers": [
+          "task_metrics",
+          "plotted_aggregates",
+          "model_weights",
+          "prepared_inputs"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_1512",
+            "F_Bench_primary_1478",
+            "F_Bench_runnable_1396",
+            "External_60",
+            "CASF2016_DEV_271",
+            "R06_Speed_96"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203,
+            42,
+            142,
+            242,
+            2026,
+            2027,
+            2028
+          ],
+          "bound_v9_tables": [
+            "03_task_tables_and_ledgers/R_V6/data/per_task_rmsd_and_pb_v5.csv",
+            "03_task_tables_and_ledgers/R_V6/data/V5_MASTER_EVIDENCE_PACK.json",
+            "03_task_tables_and_ledgers/external60/EXTERNAL60_PER_TASK_TABLE.csv",
+            "03_task_tables_and_ledgers/R_V6/results/R_ANALYSIS_SUMMARY_V6.json"
+          ],
+          "evaluators": [
+            "02_prep_and_evaluators/bench_f/f3_record24.py",
+            "03_task_tables_and_ledgers/R_V6/analyse_v6.R"
+          ]
+        },
+        "role": "Byte-identical copy of the sealed 190-member V9 Reproducibility Capsule containing frozen engine sources, evaluators, P4 stereochemical audit CSVs, per-task RMSD/PoseBusters/speed/telemetry tables, R analysis scripts, and 10GW worked example.",
+        "member_count": 190
+      },
+      {
+        "filename": "v9-manuscript-analysis-and-figure-sources.zip",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/v9-manuscript-analysis-and-figure-sources.zip",
+        "category": "archive_or_deliverable",
+        "size_bytes": 24889884,
+        "sha256": "03adfb47871844918579b206c0621dd6c20012ce294afe36bd7511caf3994a40",
+        "taxonomy_layers": [
+          "plotted_aggregates",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_1512",
+            "F_Bench_primary_1478",
+            "External_60",
+            "CASF2016_DEV_271",
+            "R06_Speed_96"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203,
+            42,
+            142,
+            242,
+            2026,
+            2027,
+            2028
+          ],
+          "bound_v9_tables": [
+            "V9_CONTENT_FINAL.json",
+            "figures/PLOTTED_VALUES_V9.json",
+            "FIGURE_HANDOFF_SPEC.json"
+          ],
+          "evaluators": [
+            "make_v9_figures_all.py",
+            "R_V9/analyse_v6.R"
+          ]
+        },
+        "role": "138-member manuscript analysis and figure subset containing R_V9 statistical analysis tree, make_v9_figures_all.py, FIGURE_HANDOFF_SPEC.json, PLOTTED_VALUES_V9.json, Figures 1-6, Supplementary Figures S1-S4, and TOC (11 visual deliverables) vector/raster outputs, V9_CONTENT_FINAL.json, and third_party/LICENSE.figures4papers.txt (CC BY-NC 4.0) (distinct from the 186-member KITE3_BFHC01_V9_LaTeX_ve_R_Kaynak.zip which adds V9_LaTeX/main.tex and references.bib).",
+        "member_count": 138
+      },
+      {
+        "filename": "KITE3_BFHC01_V9_LaTeX_ve_R_Kaynak.zip",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_V9_LaTeX_ve_R_Kaynak.zip",
+        "category": "archive_or_deliverable",
+        "size_bytes": 38173275,
+        "sha256": "9cc192ea5b844b936550f89439ea8e3e798975a88e16e7c1e8e00766d55ec1e7",
+        "taxonomy_layers": [
+          "plotted_aggregates",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_1512",
+            "F_Bench_primary_1478",
+            "External_60",
+            "CASF2016_DEV_271",
+            "R06_Speed_96"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203,
+            42,
+            142,
+            242,
+            2026,
+            2027,
+            2028
+          ],
+          "bound_v9_tables": [
+            "V9_LaTeX/main.tex",
+            "V9_LaTeX/references.bib",
+            "V9_CLAIM_TOKEN_LINEAGE_AUDIT.json",
+            "V9_CONTENT_FINAL.json"
+          ],
+          "evaluators": [
+            "cd V9_LaTeX && tectonic -X compile main.tex",
+            "replay_v9_lineage_audit.py",
+            "R_V9/analyse_v6.R"
+          ]
+        },
+        "role": "Byte-identical copy of the 186-member complete V9 manuscript source archive containing V9_LaTeX/main.tex, V9_LaTeX/references.bib (36 entries), V9_LaTeX/images/*.pdf (11 vector figures), tectonic_compile_final.log, R_V9/*, replay_v9_lineage_audit.py, and V9_CLAIM_TOKEN_LINEAGE_AUDIT.json (compiles via `cd V9_LaTeX && tectonic -X compile main.tex`).",
+        "member_count": 186,
+        "compile_command": "cd V9_LaTeX && tectonic -X compile main.tex"
+      },
+      {
+        "filename": "KITE3_BFHC01_Turkce_Makale_V9.pdf",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_Turkce_Makale_V9.pdf",
+        "category": "archive_or_deliverable",
+        "size_bytes": 3655491,
+        "sha256": "1f577788539799f7a10f0d59024c13ead13c8aa631e7f03a040bb6b57f635082",
+        "taxonomy_layers": [
+          "plotted_aggregates"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_1512",
+            "F_Bench_primary_1478",
+            "External_60",
+            "CASF2016_DEV_271",
+            "R06_Speed_96"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203,
+            42,
+            142,
+            242,
+            2026,
+            2027,
+            2028
+          ],
+          "bound_v9_tables": [
+            "V9_LaTeX/main.tex"
+          ],
+          "evaluators": [
+            "tectonic -X compile main.tex"
+          ]
+        },
+        "role": "Byte-identical copy of the accepted compiled V9 Turkish manuscript PDF deliverable (3,655,491 B)."
+      },
+      {
+        "filename": "KITE3_BFHC01_Turkce_Makale_V9.docx",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/KITE3_BFHC01_Turkce_Makale_V9.docx",
+        "category": "archive_or_deliverable",
+        "size_bytes": 3580180,
+        "sha256": "cccba0325a67543ed84b5eb58526fd681633f5b76ac77cf2740cb2a6cdba4ab7",
+        "taxonomy_layers": [
+          "plotted_aggregates"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_1512",
+            "F_Bench_primary_1478",
+            "External_60",
+            "CASF2016_DEV_271",
+            "R06_Speed_96"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203,
+            42,
+            142,
+            242,
+            2026,
+            2027,
+            2028
+          ],
+          "bound_v9_tables": [
+            "V9_CONTENT_FINAL.json"
+          ],
+          "evaluators": [
+            "build_v9_docx.py"
+          ]
+        },
+        "role": "Byte-identical copy of the accepted V9 Turkish manuscript DOCX deliverable (3,580,180 B)."
+      },
+      {
+        "filename": "9vmc-v1.0.0-bfhc01-eight-arms-poses-and-fig6-assets.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/9vmc-v1.0.0-bfhc01-eight-arms-poses-and-fig6-assets.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 31620463,
+        "sha256": "66a2a8827ced8b77a44f6864114a4ccb9c1a8e3c8cbd43913e685ffadc1c930e",
+        "taxonomy_layers": [
+          "predictions",
+          "prepared_inputs",
+          "task_metrics",
+          "plotted_aggregates"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (PDB: 9VMC)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "fig6_inputs/SUPPLEMENTARY_TABLE_FIG6G_9VMC_ALL_SEEDS_RMSD.json",
+            "fig6_inputs/SUPPLEMENTARY_TABLE_FIG6H_9VMC_TIMING_SCOPES.json",
+            "ChimeraX_9VMC_BestOf3_20261113/COMPARISON_VERIFICATION.json"
+          ],
+          "evaluators": [
+            "ChimeraX_9VMC_BestOf3_20261113/compose_figure.py",
+            "ChimeraX_9VMC_BestOf3_20261113/render_comparison.py"
+          ]
+        },
+        "role": "Complete Figure 6 (PDB 9VMC) reproducibility archive: all 6 original ChimeraX *_overlay.png renders, all 6 9VMC_*_overlay.cxs sessions, receptor.pdb, crystal.sdf, *_top1.sdf, compose_figure.py, Fig6G/H supplementary tables, and all 3-seed pose SDFs across all 8 benchmark arms (a_win, a_cnn, c1_win, c1_cnn, a_truba, vina, gnina, boltz2 + derived_boltz2_k24)."
+      },
+      {
+        "filename": "external60-v1.0.0-bfhc01-prepared-inputs-60.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-prepared-inputs-60.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 10165702,
+        "sha256": "9fafa70a0436ccad0d71630ab2651a8f578b1c1916b94b869a6015053f47c6ff",
+        "taxonomy_layers": [
+          "prepared_inputs"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "External_60 (30 R9_BLIND30 + 30 R12_EXTERNAL_MEDIUM30)"
+          ],
+          "seeds": [
+            42,
+            142,
+            242
+          ],
+          "bound_v9_tables": [
+            "FROZEN_EXTERNAL60_2X2_MANIFEST_PORTABLE.json",
+            "EXTERNAL60_PER_TASK_TABLE.csv"
+          ],
+          "evaluators": [
+            "phase0_verify_and_freeze_manifest.py",
+            "phase3_evaluate_external60.py"
+          ]
+        },
+        "role": "Prepared docking inputs (receptor.pdb, query.sdf, box.json, receptor.pdbqt, query.pdbqt) and public RCSB PDB crystal reference ligand SDFs for all 60 disjoint External-60 complexes, plus portable manifest and crystal reconstruction guide."
+      },
+      {
+        "filename": "external60-v1.0.0-bfhc01-measured-poses-and-scores.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-measured-poses-and-scores.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 194422907,
+        "sha256": "4e6afaea62d46724694f7e103765cd99cbfa727c3a9427f981a88c3bee411414",
+        "taxonomy_layers": [
+          "predictions",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "External_60 (180 unique complex-seed tasks; 720 KITE3 2x2 method-task evaluation slots = 360 Stage-1 native + 360 Stage-2 CNN rescore; plus 3 historical baseline column groups = 540 cells, 1,260 total cells in wide CSV)"
+          ],
+          "seeds": [
+            42,
+            142,
+            242
+          ],
+          "bound_v9_tables": [
+            "EXTERNAL60_PER_TASK_TABLE.csv",
+            "EXTERNAL60_SUMMARY.json",
+            "EXTERNAL60_BOOTSTRAP_CONTRASTS.json"
+          ],
+          "evaluators": [
+            "phase3_evaluate_external60.py"
+          ]
+        },
+        "role": "All measured External-60 top-10 pose SDFs (poses_top10.sdf, b1/b2/b3_poses_top10.sdf, comparator SDFs), docking_result.json, gnina_scores.json, raw_telemetry.json, attempt ledgers, and phase3_new_arms_720_evaluated.json."
+      },
+      {
+        "filename": "external60-v1.0.0-bfhc01-prenms-traces.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/external60-v1.0.0-bfhc01-prenms-traces.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 141733209,
+        "sha256": "7c56643905729f959a30d1c1a307a2583c1251e7312db9850389be3c248ab7a7",
+        "taxonomy_layers": [
+          "model_input_intermediates"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "External_60 (180 unique complex-seed tasks per Stage-1 arm; 360 Stage-1 native executions feeding 360 Stage-2 CNN rescore slots)"
+          ],
+          "seeds": [
+            42,
+            142,
+            242
+          ],
+          "bound_v9_tables": [
+            "PHASE1_NATIVE_RUN_SUMMARY.json",
+            "PHASE2_WSL_CNN_RESCORE_SUMMARY.json"
+          ],
+          "evaluators": [
+            "bfhc01_rust_nms_helper",
+            "phase2_run_wsl_gnina_cnn.py"
+          ]
+        },
+        "role": "Full pre-NMS union candidate pool traces (pre_nms_trace.json and pool_poses.sdf; 20,749 C1 and 20,509 Arm A candidate poses across 180 tasks/arm) for External-60 Stage-2 CNN rescoring."
+      },
+      {
+        "filename": "boltz_colab_package.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/boltz_colab_package.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 1057582,
+        "sha256": "9ce684d4a2f04dcfcb9b77b3be9e9321773425bdd060ccaf37b5182621d02763",
+        "taxonomy_layers": [
+          "model_input_intermediates",
+          "prepared_inputs"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_primary_1478 / F_Bench_runnable_1396 (1,362 non-BIG complexes, 4,086 tasks)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "per_task_rmsd_and_pb_v5.csv (boltz2 arm)"
+          ],
+          "evaluators": [
+            "f2_boltz_colab.py",
+            "f3_rows_boltz.py"
+          ]
+        },
+        "role": "Sealed Boltz-2 v2.2.1 input package containing cases/*.yaml, sequences_unique.fasta (1,251 unique sequences), chain_sequences.json, tasks.json, protocol.json, fetch_msas_wsl.sh, boltz_runtime.py, Boltz_Colab.ipynb, and MANIFEST_SHA256.json."
+      },
+      {
+        "filename": "kite_benchf_msas.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/kite_benchf_msas.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 1635360166,
+        "sha256": "fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523",
+        "taxonomy_layers": [
+          "model_input_intermediates"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (1,251 unique receptor chains, 2,503 archive members)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "per_task_rmsd_and_pb_v5.csv (boltz2 arm)",
+            "msas/MSA_MANIFEST_SHA256.json (3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2)"
+          ],
+          "evaluators": [
+            "boltz predict --use_msa_server / precomputed .a3m MSAs"
+          ]
+        },
+        "role": "Original frozen 2026-10-12 Boltz-2 MSA archive (1,635,360,166 B, SHA-256 fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523, 2,503 members: 1,251 .a3m + 1,251 .seal.json + msas/MSA_MANIFEST_SHA256.json).",
+        "member_count": 2503,
+        "unique_sequences_count": 1251,
+        "msa_manifest_sha256": "3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2"
+      },
+      {
+        "filename": "boltz2-v1.0.0-bfhc01-msa-provenance-and-k24-aligned-poses.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/boltz2-v1.0.0-bfhc01-msa-provenance-and-k24-aligned-poses.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 56732697,
+        "sha256": "53b91db822aa829f630598d514ef10af501ba335faf0f9da663f47da9a269bdc",
+        "taxonomy_layers": [
+          "predictions",
+          "model_input_intermediates",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "BOLTZ2_K24_FRAME_AUDIT.json",
+            "per_task_rmsd_and_pb_v5.csv"
+          ],
+          "evaluators": [
+            "run_uniform_pb_3seed_and_boltz_k24.py",
+            "f3_record24.py"
+          ]
+        },
+        "role": "Boltz-2 MSA receipt/member provenance (receipt.json, members.txt, kite_benchf_msas.tar.gz.sha256), 1,396 per-complex boltz_girdi.yaml files, 1,066 K24 receptor-superposed Boltz-2 pose SDFs and protein PDBs (derived_boltz2_k24/), and BOLTZ2_K24_FRAME_AUDIT.json."
+      },
+      {
+        "filename": "dev271-v1.0.0-bfhc01-oof-ablation-and-input-pins.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/dev271-v1.0.0-bfhc01-oof-ablation-and-input-pins.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 58694856,
+        "sha256": "d89e14921f183ceb451dd7f650f13475e8dc7126122a78a7422a71256a483066",
+        "taxonomy_layers": [
+          "task_metrics",
+          "plotted_aggregates",
+          "model_input_intermediates"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "CASF2016_DEV_271 (271 complexes, 813 3-seed jobs, 4 Group-OOF folds across 4 connected homology/Tanimoto components: validation blocks 768 / 15 / 15 / 15)"
+          ],
+          "seeds": [
+            2026,
+            2027,
+            2028
+          ],
+          "bound_v9_tables": [
+            "DEV_MECHANISM_ABLATIONS_R08_R10.json",
+            "R09_15_PAIR_GUARD_DEV_AND_SYNTHETIC_AUDIT.json",
+            "S05_NUMERICAL_AND_DEV_REGRESSION.json",
+            "FOLD_MANIFEST.json",
+            "NORMALIZED_C1_EXPORT_INPUTS_813.json"
+          ],
+          "evaluators": [
+            "phase3a_offline_r08_r10_and_s05_numerical.py",
+            "phase3a_r09_15pair_audit.py"
+          ]
+        },
+        "role": "CASF-2016 seen-DEV 271 (813-job) input SHA-256 pins, 4-fold Group-OOF homology/Tanimoto connected-component manifests (n_connected_components = 4, n_folds = 4, validation blocks 768 / 15 / 15 / 15), OOF NMS requests/responses, VG02 4-arm ablation tables, S05 numerical regression grids, and R08-R10 mechanism ablation artifacts (strictly zero restricted CASF-2016/PDBbind coordinate files)."
+      },
+      {
+        "filename": "r06-speed96-v1.0.0-bfhc01-raw-telemetry-and-logs.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/r06-speed96-v1.0.0-bfhc01-raw-telemetry-and-logs.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 163513032,
+        "sha256": "dcc5dbb2b1faa2075dfbe52c459f03b4953c9835df810293ea6213c7f5c99c88",
+        "taxonomy_layers": [
+          "predictions",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "R06_Speed_96 (96 stratified F_Bench complexes: 32 per stratum)"
+          ],
+          "seeds": [
+            20261201
+          ],
+          "bound_v9_tables": [
+            "CONTROLLED_SPEED_COMPARISON_RESULTS.json",
+            "SPEED_BENCHMARK_FROZEN_PLAN.json",
+            "03_task_tables_and_ledgers/R_V6/data/controlled_speed_r06_summary_v5.csv",
+            "03_task_tables_and_ledgers/R_V6/data/controlled_speed_r06_tasks_v5.csv",
+            "R07_STAGE_AND_EVALCOUNT_TELEMETRY.json"
+          ],
+          "evaluators": [
+            "phase3b_run_controlled_speed_benchmark.py",
+            "phase3b_run_hybrid_contiguous_e2e_and_merge.py"
+          ]
+        },
+        "role": "Complete R06 96-task controlled workstation speed benchmark raw pose SDFs/PDBQTs, docking_result.json, gnina_scores.json, vina.log, gnina.log, raw_telemetry.json, eval_96_all_8_arms_kayit24.json, attempt ledgers, R07 stage telemetry, and Windows QPC coordinator telemetry."
+      },
+      {
+        "filename": "r06-speed96-v1.0.0-bfhc01-prenms-traces.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/r06-speed96-v1.0.0-bfhc01-prenms-traces.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 153035973,
+        "sha256": "14be4f2f75f3d0a7e9b9c0a945e38a5a3d3ed0e43dd4c3e5f2797960282afcd3",
+        "taxonomy_layers": [
+          "model_input_intermediates"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "R06_Speed_96 (96 stratified F_Bench complexes)"
+          ],
+          "seeds": [
+            20261201
+          ],
+          "bound_v9_tables": [
+            "CONTROLLED_SPEED_COMPARISON_RESULTS.json"
+          ],
+          "evaluators": [
+            "bfhc01_rust_nms_helper"
+          ]
+        },
+        "role": "Pre-NMS union candidate pool traces (pre_nms_trace.json and pool_poses.sdf) for the R06 96-task controlled speed benchmark arms."
+      },
+      {
+        "filename": "fbench-v1.0.0-bfhc01-docked-ligands-and-sonuclar-3seed.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-docked-ligands-and-sonuclar-3seed.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 55213341,
+        "sha256": "b74d6b74a6e5b8b4d7d5e1e7471a54ba4f9fc14ce524804f6e073f0f5b98279d",
+        "taxonomy_layers": [
+          "predictions",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_1512 / F_Bench_primary_1478 / F_Bench_runnable_1396 (4,188 runnable 3-seed tasks)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "03_SONUCLAR/tum_gorevler.tsv",
+            "wp2_oracle_and_posebusters/posebusters_3seed_all_methods.csv",
+            "wp2_oracle_and_posebusters/oracle_and_topk_per_task_4188.csv",
+            "per_task_rmsd_and_pb_v5.csv"
+          ],
+          "evaluators": [
+            "f3_record24.py",
+            "run_uniform_pb_3seed_and_boltz_k24.py",
+            "run_oracle_and_r16_wsl.py"
+          ]
+        },
+        "role": "All 16,630 selected pose SDFs in 01_DOCKED_LIGANDLAR (<PDB>_vina_<seed>.sdf, <PDB>_gnina_<seed>.sdf, <PDB>_boltz2_<seed>.sdf, <PDB>_h2_<seed>.sdf), all 03_SONUCLAR and 04_ANALIZ tables, and WP2 3-seed PoseBusters, oracle, and R16 symmetry/mapping audit files."
+      },
+      {
+        "filename": "fbench-v1.0.0-bfhc01-kite3-arm-a-and-c1-3seed-poses-and-scores.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-arm-a-and-c1-3seed-poses-and-scores.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 410764214,
+        "sha256": "71f42b3b5beb278ef088e339e92d6a98a66573d43f751de65a672ff5f7beb20f",
+        "taxonomy_layers": [
+          "predictions",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (4,188 3-seed tasks per arm + 1,396 Campaign-21 single-seed tasks)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "per_task_rmsd_and_pb_v5.csv (a_win, a_cnn, c1_win, c1_cnn)",
+            "c1_3seed/C1_3SEED_4X2_NATIVE_AND_CNN8_SUMMARY.json",
+            "campaign21_1seed_4x8/03_independent_producer_eval_synthesis/BFHC01_BENCHF_COMPARISON_SUMMARY.json"
+          ],
+          "evaluators": [
+            "bfhc01_rmsd_core.py",
+            "f3_record24.py"
+          ]
+        },
+        "role": "Complete 3-seed (4,188-task) top-10 pose SDFs (poses_top10.sdf, b1/b2/b3_poses_top10.sdf), gnina_scores.json, raw_telemetry.json, job_meta.json, B1==Native parity verifications, and attempt ledgers for KITE3 Arm A, Arm A+CNN, Arm C1, and Arm C1+CNN on F_Bench, plus Campaign-21 single-seed (4x8) poses and manifests."
+      },
+      {
+        "filename": "fbench-v1.0.0-bfhc01-kite3-arm-a-3seed-prenms-pools.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-arm-a-3seed-prenms-pools.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 1492680140,
+        "sha256": "231755a6fa87642bbc799b73b43a20cd4a1b1dd989f5922d241a501be9c9986a",
+        "taxonomy_layers": [
+          "model_input_intermediates",
+          "predictions"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (4,188 3-seed tasks: 1,396 per seed across 20261201, 20261202, 20261203; present_count=4,188, absent_count=0)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "03_task_tables_and_ledgers/R_V6/data/four_stage_funnel_v5.csv",
+            "wp2_oracle_and_posebusters/oracle_and_topk_per_task_4188.csv",
+            "wp2_oracle_and_posebusters/ORACLE_AND_TOPK_3SEED_SUMMARY.json",
+            "wp2_oracle_and_posebusters/R16_SYMMETRY_AND_MAPPING_AUDIT.json",
+            "per_task_rmsd_and_pb_v5.csv (a_win, a_cnn)"
+          ],
+          "evaluators": [
+            "run_oracle_and_r16_wsl.py",
+            "bfhc01_rust_nms_helper"
+          ]
+        },
+        "role": "Complete 3-seed (4,188-task) full pre-NMS union candidate pool archive for KITE3 Arm A on F_Bench: all 4,188 pre_nms_trace.json files and all 4,188 pool_poses.sdf files (100% present across seeds 20261201, 20261202, 20261203; 0 absent), plus native/CNN job manifests and B1/B3 verification summaries enabling full offline R_pool/oracle/four-stage funnel reproduction and Stage-2 CNN rescoring."
+      },
+      {
+        "filename": "fbench-v1.0.0-bfhc01-kite3-c1-3seed-prenms-pools.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-kite3-c1-3seed-prenms-pools.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 1496709438,
+        "sha256": "592aff843f525396e5be90d4e858718ed32581c25ab2691f526d0905b6b896fa",
+        "taxonomy_layers": [
+          "model_input_intermediates",
+          "predictions"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (4,188 3-seed tasks: 1,396 per seed across 20261201, 20261202, 20261203; present_count=4,188, absent_count=0)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "03_task_tables_and_ledgers/R_V6/data/four_stage_funnel_v5.csv",
+            "wp2_oracle_and_posebusters/oracle_and_topk_per_task_4188.csv",
+            "wp2_oracle_and_posebusters/ORACLE_AND_TOPK_3SEED_SUMMARY.json",
+            "c1_3seed/C1_3SEED_4X2_NATIVE_AND_CNN8_SUMMARY.json",
+            "per_task_rmsd_and_pb_v5.csv (c1_win, c1_cnn)"
+          ],
+          "evaluators": [
+            "run_oracle_and_r16_wsl.py",
+            "bfhc01_rust_nms_helper"
+          ]
+        },
+        "role": "Complete 3-seed (4,188-task) full pre-NMS union candidate pool archive for KITE3 Arm C1 on F_Bench: all 4,188 pre_nms_trace.json files and all 4,188 pool_poses.sdf files (100% present across seeds 20261201, 20261202, 20261203; 0 absent), plus C1 native/CNN job manifests and B1/B3 verification summaries enabling full offline R_pool/oracle/four-stage funnel reproduction and Stage-2 CNN rescoring."
+      },
+      {
+        "filename": "truba_runs_4188_poses_and_telemetry.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/truba_runs_4188_poses_and_telemetry.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 1160208577,
+        "sha256": "6a34b5978d24b7b9b95d806ab48f4814531c1842d36b79b71ca66b04b4be4055",
+        "taxonomy_layers": [
+          "predictions",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (4,188 3-seed tasks on TRUBA HPC cpu=1)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "per_task_rmsd_and_pb_v5.csv (a_truba)",
+            "runtime_process.csv"
+          ],
+          "evaluators": [
+            "f3_record24.py"
+          ]
+        },
+        "role": "Complete 4,188-task 3-seed KITE3 Arm A (TRUBA HPC single-core cpu=1) raw outputs (poses_top10.sdf, docking_result.json, raw_telemetry.json, raw_stdout.txt, raw_stderr.txt)."
+      },
+      {
+        "filename": "fbench-v1.0.0-bfhc01-comparator-raw-outputs-05-ham-ciktilar.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-comparator-raw-outputs-05-ham-ciktilar.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 659007173,
+        "sha256": "428464410103f33687101e94a8ec907cbdf7411dc9031cdca097142ec46915bf",
+        "taxonomy_layers": [
+          "predictions",
+          "model_input_intermediates",
+          "task_metrics"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (4,188 3-seed tasks across comparator arms)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203
+          ],
+          "bound_v9_tables": [
+            "per_task_rmsd_and_pb_v5.csv (vina, gnina, boltz2)",
+            "05_HAM_CIKTILAR/MANIFEST_HAM.tsv"
+          ],
+          "evaluators": [
+            "f3_rows.py",
+            "f3_rows_boltz.py",
+            "f3_record24.py"
+          ]
+        },
+        "role": "Complete 75,060-file raw comparator output tree (05_HAM_CIKTILAR): Boltz-2 raw predicted 3D models (<PDB>_model_0.cif + confidence_<PDB>_model_0.json), GNINA full docking multi-pose out.sdf + gnina.log, AutoDock Vina multi-pose poses.pdbqt + vina.log, and historical KITE2 pool outputs."
+      },
+      {
+        "filename": "poses_bench_f_1396_all_engines.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/poses_bench_f_1396_all_engines.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 18562471,
+        "sha256": "25e6acccfad678dfb4cb5b07f6af68512d95b3af464cd0f8fdadf7648e447065",
+        "taxonomy_layers": [
+          "predictions"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_runnable_1396 (historical Campaign Q1 fork20 reference snapshot; NOT used as a substitute for V9 3-seed arms)"
+          ],
+          "seeds": [
+            20261201
+          ],
+          "bound_v9_tables": [
+            "Historical Q1 fork20 comparison archive (preserved for cross-campaign provenance only)"
+          ],
+          "evaluators": [
+            "f3_record24.py"
+          ]
+        },
+        "role": "Historical single-seed Campaign Q1 (poses_fork20) top-pose archive preserved as a read-only provenance reference."
+      },
+      {
+        "filename": "fbench-v1.0.0-bfhc01-upstream-rcsb-raw-downloads.tar.gz",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-upstream-rcsb-raw-downloads.tar.gz",
+        "category": "archive_or_deliverable",
+        "size_bytes": 3793776930,
+        "sha256": "8131fc5c82a0847e0dfb7c54847cd5a1e68ea8645447db91064bf6dfc8cc444c",
+        "taxonomy_layers": [
+          "upstream_raw_public_downloads"
+        ],
+        "v9_lineage_binding": {
+          "cohorts": [
+            "F_Bench_1512 (7,760 candidate PDB entries -> 15,520 raw .cif.gz files + 6 curation manifests with 1,515 historical upstream selector rows/IDs prior to the frozen BFHC-01 1,512-complex panel)",
+            "External_60 (141 CCD .cif + 66 R12 raw_rcsb candidate dirs + 36 R9 raw_rcsb_structures candidate dirs)"
+          ],
+          "seeds": [
+            20261201,
+            20261202,
+            20261203,
+            42,
+            142,
+            242
+          ],
+          "bound_v9_tables": [
+            "data/bench_f/files.jsonl (15,520 entries, 0 SHA-256 mismatches)",
+            "data/bench_f/manifest.jsonl (1,515 historical upstream selector rows/IDs prior to the frozen BFHC-01 1,512-complex panel in BFHC01_FROZEN_PANEL_MANIFEST_PORTABLE.json)",
+            "data/bench_f/selected.jsonl (1,515 historical upstream selector rows/IDs prior to the frozen BFHC-01 1,512-complex panel in BFHC01_FROZEN_PANEL_MANIFEST_PORTABLE.json)",
+            "data/bench_f/selected_ids.txt (1,515 historical upstream selector rows/IDs prior to the frozen BFHC-01 1,512-complex panel in BFHC01_FROZEN_PANEL_MANIFEST_PORTABLE.json)",
+            "external60/r12_medium30_ledgers/SOURCE_DOWNLOAD_AND_QUALITY_LEDGER.jsonl (0 SHA-256 mismatches)"
+          ],
+          "evaluators": [
+            "selector_final_frozen.py",
+            "f1_prepare.py",
+            "prepare_external30_common_inputs.py",
+            "prepare_r9_common_inputs.py"
+          ]
+        },
+        "role": "Complete Layer-1 (upstream_raw_public_downloads) frozen public RCSB PDB / wwPDB CCD raw snapshot (15,913 files: all 15,520 data/bench_f/raw/*.cif.gz files + 6 bench_f JSONL/TXT manifests [1,515 historical upstream selector rows/IDs in manifest.jsonl, selected.jsonl, and selected_ids.txt prior to the frozen BFHC-01 1,512-complex panel] + 141 external60/ccd_cache/*.cif + 132 R12 raw_rcsb files + 5 R12 ledgers + 109 R9 raw_rcsb_structures files; CC0-1.0 upstream, 100% SHA-256 verified against files.jsonl and SOURCE_DOWNLOAD_AND_QUALITY_LEDGER.jsonl).",
+        "member_count": 15913,
+        "uncompressed_bytes": 3942233612,
+        "fbench_upstream_selector_rows": 1515,
+        "fbench_frozen_panel_complexes": 1512
+      },
+      {
+        "filename": "FBENCH_RAW_OUTPUTS_COLD_INVENTORY.json",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/FBENCH_RAW_OUTPUTS_COLD_INVENTORY.json",
+        "category": "index_or_manifest",
+        "size_bytes": 10742,
+        "sha256": "6619355bf801a887431bd134c1d96a31650156473591b6da98556be82de0b556",
+        "taxonomy_layers": [
+          "upstream_raw_public_downloads",
+          "predictions",
+          "model_input_intermediates",
+          "task_metrics"
+        ],
+        "role": "Machine-readable cold inventory of F_Bench upstream raw RCSB downloads (15,520 raw .cif.gz files + 6 selection manifests containing 1,515 historical upstream selector rows/IDs prior to the frozen BFHC-01 1,512-complex panel in BFHC01_FROZEN_PANEL_MANIFEST_PORTABLE.json), raw outputs, and pre-NMS candidate pools across seeds 20261201, 20261202, 20261203."
+      },
+      {
+        "filename": "MANUSCRIPT_REPRODUCIBILITY_INDEX.json",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/MANUSCRIPT_REPRODUCIBILITY_INDEX.json",
+        "category": "index_or_manifest",
+        "size_bytes": 35910,
+        "sha256": "7033ee12977880b4b3d6affab1e943286f2a4816edfc0f403af859e986ad3db9",
+        "taxonomy_layers": [
+          "upstream_raw_public_downloads",
+          "prepared_inputs",
+          "model_weights",
+          "model_input_intermediates",
+          "predictions",
+          "task_metrics",
+          "plotted_aggregates"
+        ],
+        "role": "Machine-readable 7-layer reproducibility index binding all 23 archives/deliverables and 4 companion manifests to V9 cohorts, seeds, tables, and evaluators."
+      },
+      {
+        "filename": "MANUSCRIPT_REPRODUCIBILITY_INDEX.md",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/MANUSCRIPT_REPRODUCIBILITY_INDEX.md",
+        "category": "index_or_manifest",
+        "size_bytes": 10918,
+        "sha256": "a5611883d52dea5386c37a645889979814c6ec36c3065fbbe30a26c65859b268",
+        "taxonomy_layers": [
+          "upstream_raw_public_downloads",
+          "prepared_inputs",
+          "model_weights",
+          "model_input_intermediates",
+          "predictions",
+          "task_metrics",
+          "plotted_aggregates"
+        ],
+        "role": "Human-readable markdown overview of the 27-file 7-layer Complete Manuscript Reproducibility Bundle."
+      },
+      {
+        "filename": "SHA256SUMS",
+        "staged_bundle_relpath": "MANUSCRIPT_REPRODUCIBILITY/SHA256SUMS",
+        "category": "index_or_manifest",
+        "size_bytes": 2966,
+        "sha256": "d6277d3dd5500f11a34de100b9276b2368d56769f682e9ffb28f9e049640c6a7",
+        "taxonomy_layers": [
+          "upstream_raw_public_downloads",
+          "prepared_inputs",
+          "model_weights",
+          "model_input_intermediates",
+          "predictions",
+          "task_metrics",
+          "plotted_aggregates"
+        ],
+        "role": "Standard sha256sum manifest covering the 23 staged archives/deliverables and 3 index/inventory files in MANUSCRIPT_REPRODUCIBILITY/."
+      }
+    ]
+  },
+  "prenms_candidate_pool_completeness_accounting": {
+    "fbench_arm_a_3seed": {
+      "archive": "fbench-v1.0.0-bfhc01-kite3-arm-a-3seed-prenms-pools.tar.gz",
+      "seeds": [
+        20261201,
+        20261202,
+        20261203
+      ],
+      "expected_tasks": 4188,
+      "pre_nms_trace_json_present_count": 4188,
+      "pre_nms_trace_json_absent_count": 0,
+      "pool_poses_sdf_present_count": 4188,
+      "pool_poses_sdf_absent_count": 0
+    },
+    "fbench_arm_c1_3seed": {
+      "archive": "fbench-v1.0.0-bfhc01-kite3-c1-3seed-prenms-pools.tar.gz",
+      "seeds": [
+        20261201,
+        20261202,
+        20261203
+      ],
+      "expected_tasks": 4188,
+      "pre_nms_trace_json_present_count": 4188,
+      "pre_nms_trace_json_absent_count": 0,
+      "pool_poses_sdf_present_count": 4188,
+      "pool_poses_sdf_absent_count": 0
+    },
+    "external60_2x2_3seed": {
+      "archive": "external60-v1.0.0-bfhc01-prenms-traces.tar.gz",
+      "seeds": [
+        42,
+        142,
+        242
+      ],
+      "expected_tasks_per_stage1_arm": 180,
+      "expected_total_stage1_tasks": 360,
+      "pre_nms_trace_json_present_count": 360,
+      "pre_nms_trace_json_absent_count": 0,
+      "pool_poses_sdf_present_count": 360,
+      "pool_poses_sdf_absent_count": 0
+    },
+    "r06_speed_96": {
+      "archive": "r06-speed96-v1.0.0-bfhc01-prenms-traces.tar.gz",
+      "seeds": [
+        20261201
+      ],
+      "expected_tasks_per_arm": 96,
+      "pre_nms_trace_json_present_count": 480,
+      "pre_nms_trace_json_absent_count": 0,
+      "pool_poses_sdf_present_count": 384,
+      "pool_poses_sdf_absent_count": 0
+    }
+  }
+}

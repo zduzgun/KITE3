@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_BUILD_PROVENANCE_SUMMARY",
+  "release_version": "1.1.0-bfhc01",
+  "generated_at_utc": "2026-11-15T20:32:46.954447+00:00",
+  "compiler_and_toolchain": {
+    "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "llvm_version": "23.1.1",
+    "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "c_compiler_and_linker": "zig cc / clang 20.1.2 / LLD 20.1.2 (zig-bootstrap 7ef74e656cf8ddbd6bf891a8475892aa1afa6891)",
+    "windows_pe_build_command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-gnu"
+    ],
+    "linux_elf_build_command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "linux_target_triple": "x86_64-unknown-linux-gnu",
+    "windows_target_triple": "x86_64-pc-windows-gnu"
+  },
+  "linux_to_windows_port_identity": {
+    "c1_source_files_count": 19,
+    "c1_source_lines_changed_from_linux_origin": 0,
+    "c1_all_19_files_combined_sha256": "dbe7857340b3a9240ff83f191994e5b4e81db3132476c18f9bf95c317faf843f",
+    "c1_rust_source_tree_combined_sha256": "3e3424c28c8ba16a2c0913da661984a779e6c3172b71d859bdbe5395a16b0ac6",
+    "arm_a_source_files_count": 19,
+    "arm_a_source_lines_changed_from_linux_origin": 0,
+    "arm_a_all_19_files_combined_sha256": "57319671cf9f98aea4ac5b3a7efbe29e0afbe9ac7db4bff89ae7fbd877099382",
+    "arm_a_rust_source_tree_combined_sha256": "17f17d7c5f38b01efd6a285553e7ca6b0481119f840cc2dfca6c5357f062e8df",
+    "nms_helper_source_files_count": 3,
+    "nms_helper_sibling_dependency": "kite3 = { path = \"../c1_windows_port\" }"
+  },
+  "c1_vs_arm_a_source_diff_summary": {
+    "diff_patch_relpath": "build_scripts/C1_VS_ARM_A_SOURCE_DIFF.patch",
+    "diff_patch_sha256": "ef4ba384ea3207fa1ec42500b7ca0d9fbced74b7d1295ed4c5dda8b37b6b7391",
+    "diff_patch_bytes": 26330,
+    "byte_identical_files_count": 14,
+    "changed_files_count": 5,
+    "changed_files": [
+      {
+        "crate_relpath": "src/engine.rs",
+        "c1_sha256": "12b7e62db4fd9854a17be9f3066efcd6dc3ea9ad8c4a0d87b49b6737f98dab33",
+        "c1_bytes": 67251,
+        "arm_a_sha256": "36b76e69cfd0c3a5c1f6efee4b4b71eaf126ed14ef95e25d395771e26b61625b",
+        "arm_a_bytes": 68014
+      },
+      {
+        "crate_relpath": "src/optimizer.rs",
+        "c1_sha256": "d1403625ebd8981768e3472b915bf82322c7f54658da253972e28aaf169b72c7",
+        "c1_bytes": 67899,
+        "arm_a_sha256": "e8749a7374ae33420026d31e532e1d75c8eefc864acee2e65fbf41e85aa1d65e",
+        "arm_a_bytes": 81182
+      },
+      {
+        "crate_relpath": "src/scoring.rs",
+        "c1_sha256": "7eb20b2f903079c86cb64fcc92cac69dcc963d1237caeb33f4817c11c1a257c3",
+        "c1_bytes": 111987,
+        "arm_a_sha256": "37897258146e66e9cd3c60ba6ac638da3f1d110b1ad3da351e4831735f185655",
+        "arm_a_bytes": 112089
+      },
+      {
+        "crate_relpath": "src/track2/optimizer.rs",
+        "c1_sha256": "5c4ba14da00887fcc8c83767ecf6b43e3f06f829b2132fc67fec47d4603b0939",
+        "c1_bytes": 62689,
+        "arm_a_sha256": "e3f86ba376247ee74652041db5eaf6300833292595df03eac3e8de52c5b0ac12",
+        "arm_a_bytes": 69684
+      },
+      {
+        "crate_relpath": "src/track2/scoring.rs",
+        "c1_sha256": "49ec1327b12c673aafa73111b7a816f7e67135ff02297d560d03cce6979a6d93",
+        "c1_bytes": 116350,
+        "arm_a_sha256": "e8e67117b6140c4a8a283679fbccfcfe096e6bc90f68ed3db62841bcd89449e0",
+        "arm_a_bytes": 116452
+      }
+    ]
+  },
+  "compiled_binaries_summary": [
+    {
+      "id": "c1_windows_pe",
+      "archive_relpath": "bin/windows-x86_64/kite3_c1.exe",
+      "source_crate_relpath": "engines/c1_windows_port",
+      "target_triple": "x86_64-pc-windows-gnu",
+      "bytes": 3382784,
+      "sha256": "f18b63cbc71895ede5c3e7f93dbbb308460f12de7b9114a8f29f0d0f0e14811e"
+    },
+    {
+      "id": "arm_a_windows_pe",
+      "archive_relpath": "bin/windows-x86_64/kite3_arm_a.exe",
+      "source_crate_relpath": "engines/arm_a_windows_port",
+      "target_triple": "x86_64-pc-windows-gnu",
+      "bytes": 3422208,
+      "sha256": "b7707554b80047e771da255f915a7e539ad5ee557ebb597361d06e9e6c2d4c7f"
+    },
+    {
+      "id": "c1_linux_elf",
+      "archive_relpath": "bin/linux-x86_64/kite3_c1",
+      "source_crate_relpath": "engines/c1_windows_port",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "bytes": 3467288,
+      "sha256": "69c4f484bf52b961a0209d80feb7cd8c0bf90b5bb569e7c3eadeb7912b6e47eb"
+    },
+    {
+      "id": "arm_a_linux_elf",
+      "archive_relpath": "bin/linux-x86_64/kite3_arm_a",
+      "source_crate_relpath": "engines/arm_a_windows_port",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "bytes": 3506480,
+      "sha256": "316aa8ee3c7ab8ee9d5b6c51e5fc9b90e481d8e6724a1c7836d91dc6af330694"
+    },
+    {
+      "id": "nms_helper_linux_elf",
+      "archive_relpath": "bin/linux-x86_64/bfhc01_rust_nms_helper",
+      "source_crate_relpath": "engines/bfhc01_rust_nms_helper",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "bytes": 1412592,
+      "sha256": "5967b12f549e9c41b126a737937cf1b37cff95fa38303d706712ecfe507b9a16"
+    }
+  ],
+  "s05_numerical_taylor_audit_summary": {
+    "equation_ref": "S05",
+    "source_locations": [
+      "engines/c1_windows_port/src/manifold.rs:131-141",
+      "engines/arm_a_windows_port/src/manifold.rs:131-141"
+    ],
+    "small_angle_branch_threshold_rad": 0.001,
+    "theoretical_fourth_order_taylor_denominator": 1680.0,
+    "compiled_as_run_fourth_order_denominator": 2520.0,
+    "max_analytic_delta_g1_at_1e_3_rad": 1.9841269841269845e-16,
+    "grid_125_max_R_abs_diff": 0.0,
+    "grid_125_max_dR_abs_diff": 0.0,
+    "casf271_seen_dev_813_runs_byte_identical_poses_top10_sdf": "813 / 813"
+  },
+  "honest_attestation_boundaries": {
+    "what_is_verified_on_cold_disk": [
+      "All 19 source/config files in c1_windows_port and all 19 source/config files in arm_a_windows_port exist on cold disk and match SOURCE_SNAPSHOT_MANIFEST.json and BUILD_PROVENANCE.json 100% (38/38 source file SHA-256 matches).",
+      "Zero source lines changed between Linux origin crates (02_c1_late_union/kite3_native_c1 and 20_vg02.../kite3_arm_a) and the Windows ports (C1_PORT_DIFF.patch = 0 bytes, ARM_A_PORT_DIFF.patch = 0 bytes).",
+      "The 4 compiled Windows PE binary paths (target/x86_64-pc-windows-gnu/release/kite3.exe and bin/kite3_{c1,arm_a}.exe) exist on cold disk and match BUILD_PROVENANCE.json 100% (f18b63cb... and b7707554...).",
+      "Static symbol/section/import inspection (CODEX_BFHC01_WINDOWS_BUILD_STATIC_AUDIT.json) confirms PE32+ x86-64 MinGW/GNU runtime imports and embedded source strings matching the crates."
+    ],
+    "what_was_not_captured_and_limitations": [
+      "No git commit hash or signed git tag was recorded at original build time (the workspace directories were not initialized as git repositories when stage0_setup_and_build_pe.py ran).",
+      "No deterministic/hermetic reproducible-build container stripping compiler build-path/timestamp metadata was used at build time, and no live compiler rebuild was executed during this read-only V9 revision.",
+      "Therefore, source-to-binary correspondence rests on the build-time ledger (stage0_setup_and_build_pe.py -> SOURCE_SNAPSHOT_MANIFEST.json + BUILD_PROVENANCE.json) and static PE audit rather than cryptographic reproducible-build bit-equivalence.",
+      "Secondary summary metadata errata disclosed: BFHC01_WINDOWS_NATIVE_DELIVERY_PROVENANCE_SUMMARY.json misstated rustc 1.93.0 (actual BUILD_PROVENANCE.json: rustc 1.99.1 (58cf8f9c3 2026-10-13), LLVM 23.1.1), and V6 ENVIRONMENT_LOCK.json misstated x86_64-pc-windows-msvc / 1,353,728 B for kite3_arm_a.exe (actual PE target: x86_64-pc-windows-gnu via zig cc, 3,422,208 B, SHA256 b7707554...)."
+    ]
+  },
+  "historical_build_ledger_digests": [
+    {
+      "filename": "ARM_A_NOPBOX_DEVONLY_DIFF.patch",
+      "bytes": 1542,
+      "sha256": "96081cbed8107ebfce52b57614f708f922cd7051815c5429ffd51bad3e599d07"
+    },
+    {
+      "filename": "ARM_A_PORT_DIFF.patch",
+      "bytes": 63,
+      "sha256": "7c1a02598718f150cb140376b9b53176113c0e85ce0c8ef1a64937b3b69dcf9d"
+    },
+    {
+      "filename": "ARM_A_S05FIX1680_DIFF.patch",
+      "bytes": 382,
+      "sha256": "226cc8d7bf8c8b5fcf743a91f554d37de19923b9763f824ce7d4905746590e87"
+    },
+    {
+      "filename": "BUILD_PROVENANCE.json",
+      "bytes": 16826,
+      "sha256": "a1f06d5d2a69dc8f9e725328371042249b45ad83c6c823dfec232bfa11d9aa78"
+    },
+    {
+      "filename": "C1_PORT_DIFF.patch",
+      "bytes": 63,
+      "sha256": "7c1a02598718f150cb140376b9b53176113c0e85ce0c8ef1a64937b3b69dcf9d"
+    },
+    {
+      "filename": "C1_VS_ARM_A_SOURCE_DIFF.patch",
+      "bytes": 26330,
+      "sha256": "ef4ba384ea3207fa1ec42500b7ca0d9fbced74b7d1295ed4c5dda8b37b6b7391"
+    },
+    {
+      "filename": "CODEX_BFHC01_WINDOWS_BUILD_STATIC_AUDIT.json",
+      "bytes": 9771,
+      "sha256": "cd6c093036249243ec2099bd366deb6b7c479ac44b7f360862df3e9c14a2bb95"
+    },
+    {
+      "filename": "CODEX_K05_BUILD_SOURCE_BINARY_AND_ERRATA_PINS.json",
+      "bytes": 23056,
+      "sha256": "d9b8bb58ccbe78bcbb8bc2a8a9131610848b4a5c8c6df0db5a8cf021df224ba9"
+    },
+    {
+      "filename": "PHASE3A_CRATES_BUILD_PROVENANCE.json",
+      "bytes": 6433,
+      "sha256": "433c3340af69f999fc8cd428bb03b0cbe9918150bb59ad5fcf53147906d54ed9"
+    },
+    {
+      "filename": "SOURCE_SHA256_PINS_AND_S05_NOTE.json",
+      "bytes": 10794,
+      "sha256": "a075db95f6b4ddb03267086ae974899eefe021af0d1ac8a8327b5598493396b9"
+    },
+    {
+      "filename": "SOURCE_SNAPSHOT_MANIFEST.json",
+      "bytes": 7206,
+      "sha256": "8af3ab4350938c5e7549e26df80d6f038a2dc3caeb77cfa0f4861f2cb5368194"
+    },
+    {
+      "filename": "SOURCE_TO_BINARY_PROVENANCE.json",
+      "bytes": 37544,
+      "sha256": "fc6683a2c6b44d2e53be7df8467b7385d410c1a65c177ff7722ebb64f08e7fba"
+    },
+    {
+      "filename": "stage0_setup_and_build_pe.py",
+      "bytes": 18398,
+      "sha256": "f3eabcf8fbebd4ead6f3e0e97620c648e7e8754e41a87ac105758d7843353dcf"
+    },
+    {
+      "filename": "stage3_run_full_benchf_c1_and_arm_a.py",
+      "bytes": 55274,
+      "sha256": "f401b156c762a0f41287bb549a3ab0982b50f88998fc1536bc9a0436f32d19e5"
+    }
+  ]
+}

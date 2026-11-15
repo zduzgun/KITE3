@@ -1,0 +1,801 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_PACKAGE_MANIFEST",
+  "software_name": "KITE3",
+  "release_version": "1.1.0-bfhc01",
+  "generated_at_utc": "2026-11-15T22:53:41.609560+00:00",
+  "author": "Zekeriya Düzgün",
+  "license": "Apache-2.0",
+  "archive_top_level_prefix": "kite3-v1.1.0-bfhc01",
+  "self_referential_hash_omitted_for": "PACKAGE_MANIFEST.json",
+  "release_archives_specification": {
+    "kite3-v1.1.0-bfhc01-windows-x86_64.zip": {
+      "format": "zip",
+      "target_os_arch": "Windows 10/11 x86_64 (plus WSL2 Linux Stage-2 helper for C1+CNN and A+CNN)",
+      "includes_all_tracked_source_files": true,
+      "injected_binaries": [
+        "bin/windows-x86_64/kite3_c1.exe",
+        "bin/windows-x86_64/kite3_arm_a.exe",
+        "bin/linux-x86_64/bfhc01_rust_nms_helper"
+      ],
+      "supported_modes": [
+        "C1",
+        "A",
+        "C1+CNN",
+        "A+CNN"
+      ],
+      "external_runtime_prerequisites_for_cnn": [
+        "WSL2 Linux distribution with glibc >= 2.34 (invoked via wsl.exe -d <distro> --exec)",
+        "Official GNINA v1.3.3 Linux x86_64 binary (gnina.cuda12.8.static, SHA-256 3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172) + CUDA 12.8 / cuDNN 9"
+      ]
+    },
+    "kite3-v1.1.0-bfhc01-linux-x86_64.tar.gz": {
+      "format": "tar.gz",
+      "target_os_arch": "Linux x86_64 (glibc >= 2.34)",
+      "includes_all_tracked_source_files": true,
+      "injected_binaries": [
+        "bin/linux-x86_64/kite3_c1",
+        "bin/linux-x86_64/kite3_arm_a",
+        "bin/linux-x86_64/bfhc01_rust_nms_helper"
+      ],
+      "preserved_executable_permissions_octal": "0755",
+      "supported_modes": [
+        "C1",
+        "A",
+        "C1+CNN",
+        "A+CNN"
+      ],
+      "external_runtime_prerequisites_for_cnn": [
+        "Official GNINA v1.3.3 Linux x86_64 binary (gnina.cuda12.8.static, SHA-256 3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172) + CUDA 12.8 / cuDNN 9"
+      ]
+    },
+    "kite3-v1.1.0-bfhc01-source.zip": {
+      "format": "zip",
+      "target_os_arch": "Platform-independent source archive matching Git HEAD (zero compiled executables)",
+      "includes_all_tracked_source_files": true,
+      "injected_binaries": [],
+      "binary_blob_count": 0,
+      "notes": "Suitable for GitHub Release, Software Heritage (SWHID) single-archive ingestion, local compilation via build_scripts/, and Path-1 manuscript statistical/figure reproduction (which requires zero compiled platform binaries)."
+    }
+  },
+  "executable_tracked_files_0755": [
+    "build_scripts/build_linux_x86_64.sh",
+    "build_scripts/build_windows_x86_64_gnu.sh",
+    "kite3",
+    "reproducibility/scripts/reproduce_archived_tables_and_stats.py",
+    "reproducibility/scripts/reproduce_manuscript_figures.py",
+    "reproducibility/scripts/run_fresh_benchmark_recipes.py",
+    "reproducibility/scripts/test_reproducibility_drivers.py",
+    "reproducibility/scripts/verify_reproducibility_bundle.py",
+    "scripts/install_or_verify_gnina_v133.py",
+    "scripts/test_launcher_unit.py",
+    "zenodo/validate_zenodo_and_cff.py"
+  ],
+  "frozen_binaries_inventory": {
+    "bin/windows-x86_64/kite3_c1.exe": {
+      "bytes": 3382784,
+      "sha256": "f18b63cbc71895ede5c3e7f93dbbb308460f12de7b9114a8f29f0d0f0e14811e",
+      "in_windows_zip": true,
+      "in_linux_targz": false,
+      "executable_unix": false
+    },
+    "bin/windows-x86_64/kite3_arm_a.exe": {
+      "bytes": 3422208,
+      "sha256": "b7707554b80047e771da255f915a7e539ad5ee557ebb597361d06e9e6c2d4c7f",
+      "in_windows_zip": true,
+      "in_linux_targz": false,
+      "executable_unix": false
+    },
+    "bin/linux-x86_64/kite3_c1": {
+      "bytes": 3467288,
+      "sha256": "69c4f484bf52b961a0209d80feb7cd8c0bf90b5bb569e7c3eadeb7912b6e47eb",
+      "in_windows_zip": false,
+      "in_linux_targz": true,
+      "executable_unix": true
+    },
+    "bin/linux-x86_64/kite3_arm_a": {
+      "bytes": 3506480,
+      "sha256": "316aa8ee3c7ab8ee9d5b6c51e5fc9b90e481d8e6724a1c7836d91dc6af330694",
+      "in_windows_zip": false,
+      "in_linux_targz": true,
+      "executable_unix": true
+    },
+    "bin/linux-x86_64/bfhc01_rust_nms_helper": {
+      "bytes": 1412592,
+      "sha256": "5967b12f549e9c41b126a737937cf1b37cff95fa38303d706712ecfe507b9a16",
+      "in_windows_zip": true,
+      "in_linux_targz": true,
+      "executable_unix": true
+    }
+  },
+  "tracked_source_tree_inventory_excluding_self": {
+    "file_count": 114,
+    "total_bytes": 4093397,
+    "files": [
+      {
+        "relpath": ".gitignore",
+        "bytes": 301,
+        "sha256": "f3c0308e7487604eed0b0f058239b2824337feb7724ceda16a3c25575f2df210",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": ".zenodo.json",
+        "bytes": 901,
+        "sha256": "69e457d3ac438d9ca50160140e680579cc380037740004ff6a886115766aefa3",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "BUILD_MANIFEST.json",
+        "bytes": 14771,
+        "sha256": "09f9278b24d19d1a258e66c1138ebe8b9286c85805eea34dc4d93fac74ae3049",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "CITATION.cff",
+        "bytes": 990,
+        "sha256": "7180748768f2edde328416ff0a74238a37365a156b2ef95af8d069cad86c0ac2",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "DATA_AND_RESULT_REPRODUCTION_MAP.json",
+        "bytes": 131452,
+        "sha256": "4f91304a169bfd3a087bf457b39878ff3fbdbd03d607126c439b7c68af67207a",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "DATA_AND_RESULT_REPRODUCTION_MAP.md",
+        "bytes": 37060,
+        "sha256": "d25a27c42b0691ef896814e3a1e52b400ec5eadb8bba449c00d2551ccf5298a7",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "ENGINE_ARTIFACT_MANIFEST.json",
+        "bytes": 32864,
+        "sha256": "a94a9a8eb6fdf28e1ee596bb812105caccd4def0f609d1e6fb1fd497d4e1409f",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "LICENSE",
+        "bytes": 11353,
+        "sha256": "2b1b4d2e38618cff8aa5e013763c4d6c5fd44db01e15521d29cc33ace2dadab7",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "NOTICE",
+        "bytes": 1108,
+        "sha256": "81874095949cf301f86813f5d9b2152048d5aa3c02e76c6d03d8f7518691160f",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "README.md",
+        "bytes": 18710,
+        "sha256": "a33b0fe6ba39e3a35139c7c0c31ecc60569f80d0ab234333c3e7a675a3274456",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "REPRODUCE.md",
+        "bytes": 17667,
+        "sha256": "3e32fddcb0d46a621fbd951ec7e18264652a4ad6c73b322f7267ea83389e236d",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "THIRD_PARTY_NOTICES.md",
+        "bytes": 9836,
+        "sha256": "bc4d561b809358ba2e9220c077406742da29caae2e2823afcc204ae0ca4613af",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "binary_payload/BINARY_PAYLOAD_SPEC.json",
+        "bytes": 4747,
+        "sha256": "2608f536c5eac7d537adab2b75ec907e2412c5a90be7b3f93d4aeedec2ced8ab",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "binary_payload/README.md",
+        "bytes": 4474,
+        "sha256": "b63cfb9f6e6fc398c30541ade048629cb4802cfa78fd035c12de703006a2edaa",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "build_scripts/BUILD_PROVENANCE_SUMMARY.json",
+        "bytes": 10426,
+        "sha256": "c94892f6a4a29c89e02a72bf939db49eb9a4c9aa3bc29ad168cd6ccccbeef04f",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "build_scripts/C1_VS_ARM_A_SOURCE_DIFF.patch",
+        "bytes": 26330,
+        "sha256": "ef4ba384ea3207fa1ec42500b7ca0d9fbced74b7d1295ed4c5dda8b37b6b7391",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "build_scripts/README.md",
+        "bytes": 2248,
+        "sha256": "d63a69c8255590f94fa505899d5575269dbdfce8f7159489b46ebcfb6fa9b65e",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "build_scripts/build_linux_x86_64.sh",
+        "bytes": 1685,
+        "sha256": "372c9046c704d8b929796e944dd708e0ec31e278e34f116d67661cfc9b7085b8",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "build_scripts/build_windows_x86_64_gnu.sh",
+        "bytes": 1564,
+        "sha256": "e271bde1ca18b35d342d039fb7f1c31fafb5bb5db3f18b04b6c67fd620294cd5",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "build_scripts/build_windows_x86_64_msvc.ps1",
+        "bytes": 2335,
+        "sha256": "4a9fefb26d4e24c23419c65a3c2ecee13fb14250f5f202b1476e8fddebc2ee7d",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "docs/BENCHMARK_REPRODUCTION.md",
+        "bytes": 27782,
+        "sha256": "fc2dfa64cf69620d2fea124bd907f01d99c5c77737139b0ebfc05415b1b5b1c9",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "docs/FBENCH_DATASET_AND_CAPSULE_GUIDE.md",
+        "bytes": 23367,
+        "sha256": "6dc596dd505d7406f3b3503ca38e268ffd952b54047c7252b07fd395242e29be",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "docs/INSTALLATION.md",
+        "bytes": 15726,
+        "sha256": "615ca42b8730320dff0a3fa50dc6a777b4a3fccb4e7b47262eb16ebcfbf0b2bd",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "docs/RELEASE_GOVERNANCE_AND_PENDING_FIELDS.md",
+        "bytes": 6440,
+        "sha256": "cc1b74fa864cc118d3fd4da8ba794d7ec4a894c42bc52bfa2be8323ab100c293",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "docs/ROOT_README_CANDIDATE.md",
+        "bytes": 18710,
+        "sha256": "a33b0fe6ba39e3a35139c7c0c31ecc60569f80d0ab234333c3e7a675a3274456",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "docs/USER_MANUAL.md",
+        "bytes": 19399,
+        "sha256": "065a58de8242373dc9f45a8d6b5f674d112f27e5a105ad1e370dae00b90a696d",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/Cargo.lock",
+        "bytes": 4049,
+        "sha256": "4ebb7b889fb4ab281011e7e258f671eb38dc8b2e060672236b483a990bd69ee1",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/Cargo.toml",
+        "bytes": 522,
+        "sha256": "40544fa1c46586b65e0892fa87e6570ac68eb1b8c0c03ab328d6ad439d7907a6",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/calibrated_weights.json",
+        "bytes": 2608,
+        "sha256": "5c4df40f36528ada67d18efbd5a5d89c12bb1fdf5842f260ef96d2a136a7666c",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/engine.rs",
+        "bytes": 68014,
+        "sha256": "36b76e69cfd0c3a5c1f6efee4b4b71eaf126ed14ef95e25d395771e26b61625b",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/io.rs",
+        "bytes": 168685,
+        "sha256": "8e55c7532543dbc5a108739dee6bb6879bbf28e6a2b5eb3db7fdbbcba5edafe1",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/lib.rs",
+        "bytes": 125726,
+        "sha256": "6064ef4d6810de0773dfc1400b6da6eae0076251466d44eaaef89a3a2f4ff974",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/main.rs",
+        "bytes": 92676,
+        "sha256": "61059d25d0a017b36adcf7ea2799a72b401eb8b3fd5f366cdc3a2b3eb352ff91",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/manifold.rs",
+        "bytes": 22479,
+        "sha256": "36880acfc9a8294a5963c79efd11afd23a366284cb071ac35ee4bede656db64e",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/native_s03_parity_and_validator.rs",
+        "bytes": 124368,
+        "sha256": "27f86721ea209fc18df0541aafde6a64b320260a96b0ae6d75b5a40c0be9f878",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/optimizer.rs",
+        "bytes": 81182,
+        "sha256": "e8749a7374ae33420026d31e532e1d75c8eefc864acee2e65fbf41e85aa1d65e",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/s03_consensus.rs",
+        "bytes": 43934,
+        "sha256": "d3bd1d4c4732c8ccc78698c74bd7cd922977ec5a7e1df13ba0b13f1f0b845299",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/scoring.rs",
+        "bytes": 112089,
+        "sha256": "37897258146e66e9cd3c60ba6ac638da3f1d110b1ad3da351e4831735f185655",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/seeder.rs",
+        "bytes": 93557,
+        "sha256": "ee36bb4eb65807930a59dc008dc9fc8eea26b443324d905b6efafcc95fb8fee4",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/track2/calibrated_weights.json",
+        "bytes": 2783,
+        "sha256": "ebc7e71a317bbc7359c4a562d6576fc21e8a9389101ddea420e97b5e2e92b69b",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/track2/engine.rs",
+        "bytes": 23380,
+        "sha256": "64fabae6996f9b30caa669b995a25148a6ba260cad4a928b55aa15c0091a2f80",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/track2/mod.rs",
+        "bytes": 102,
+        "sha256": "951312151da86ace88c07ec1deb8b1a9609dc8131c7a30a226c18d9be1b520ff",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/track2/optimizer.rs",
+        "bytes": 69684,
+        "sha256": "e3f86ba376247ee74652041db5eaf6300833292595df03eac3e8de52c5b0ac12",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/track2/scoring.rs",
+        "bytes": 116452,
+        "sha256": "e8e67117b6140c4a8a283679fbccfcfe096e6bc90f68ed3db62841bcd89449e0",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/arm_a_windows_port/src/track2/seeder.rs",
+        "bytes": 154963,
+        "sha256": "e6dba5ef7d2f07a5c8b57b555fd411a41d7fd60b0e5a4b1e0ba8b21317600837",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/bfhc01_rust_nms_helper/Cargo.lock",
+        "bytes": 4177,
+        "sha256": "3aecf7d874282842c92c6d61aa47e1f099818a667565a0da2fb8adf865cd24eb",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/bfhc01_rust_nms_helper/Cargo.toml",
+        "bytes": 228,
+        "sha256": "7993f877b55bdaa656531303d915f38836bfc50a5f6a216bad12183422bb023e",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/bfhc01_rust_nms_helper/src/main.rs",
+        "bytes": 22796,
+        "sha256": "24f349a6ee4d71130699d0ac55f2383f99936cd4d40859922fc7edf222484705",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/Cargo.lock",
+        "bytes": 4049,
+        "sha256": "4ebb7b889fb4ab281011e7e258f671eb38dc8b2e060672236b483a990bd69ee1",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/Cargo.toml",
+        "bytes": 522,
+        "sha256": "40544fa1c46586b65e0892fa87e6570ac68eb1b8c0c03ab328d6ad439d7907a6",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/calibrated_weights.json",
+        "bytes": 2608,
+        "sha256": "5c4df40f36528ada67d18efbd5a5d89c12bb1fdf5842f260ef96d2a136a7666c",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/engine.rs",
+        "bytes": 67251,
+        "sha256": "12b7e62db4fd9854a17be9f3066efcd6dc3ea9ad8c4a0d87b49b6737f98dab33",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/io.rs",
+        "bytes": 168685,
+        "sha256": "8e55c7532543dbc5a108739dee6bb6879bbf28e6a2b5eb3db7fdbbcba5edafe1",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/lib.rs",
+        "bytes": 125726,
+        "sha256": "6064ef4d6810de0773dfc1400b6da6eae0076251466d44eaaef89a3a2f4ff974",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/main.rs",
+        "bytes": 92676,
+        "sha256": "61059d25d0a017b36adcf7ea2799a72b401eb8b3fd5f366cdc3a2b3eb352ff91",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/manifold.rs",
+        "bytes": 22479,
+        "sha256": "36880acfc9a8294a5963c79efd11afd23a366284cb071ac35ee4bede656db64e",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/native_s03_parity_and_validator.rs",
+        "bytes": 124368,
+        "sha256": "27f86721ea209fc18df0541aafde6a64b320260a96b0ae6d75b5a40c0be9f878",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/optimizer.rs",
+        "bytes": 67899,
+        "sha256": "d1403625ebd8981768e3472b915bf82322c7f54658da253972e28aaf169b72c7",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/s03_consensus.rs",
+        "bytes": 43934,
+        "sha256": "d3bd1d4c4732c8ccc78698c74bd7cd922977ec5a7e1df13ba0b13f1f0b845299",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/scoring.rs",
+        "bytes": 111987,
+        "sha256": "7eb20b2f903079c86cb64fcc92cac69dcc963d1237caeb33f4817c11c1a257c3",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/seeder.rs",
+        "bytes": 93557,
+        "sha256": "ee36bb4eb65807930a59dc008dc9fc8eea26b443324d905b6efafcc95fb8fee4",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/track2/calibrated_weights.json",
+        "bytes": 2783,
+        "sha256": "ebc7e71a317bbc7359c4a562d6576fc21e8a9389101ddea420e97b5e2e92b69b",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/track2/engine.rs",
+        "bytes": 23380,
+        "sha256": "64fabae6996f9b30caa669b995a25148a6ba260cad4a928b55aa15c0091a2f80",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/track2/mod.rs",
+        "bytes": 102,
+        "sha256": "951312151da86ace88c07ec1deb8b1a9609dc8131c7a30a226c18d9be1b520ff",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/track2/optimizer.rs",
+        "bytes": 62689,
+        "sha256": "5c4ba14da00887fcc8c83767ecf6b43e3f06f829b2132fc67fec47d4603b0939",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/track2/scoring.rs",
+        "bytes": 116350,
+        "sha256": "49ec1327b12c673aafa73111b7a816f7e67135ff02297d560d03cce6979a6d93",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "engines/c1_windows_port/src/track2/seeder.rs",
+        "bytes": 154963,
+        "sha256": "e6dba5ef7d2f07a5c8b57b555fd411a41d7fd60b0e5a4b1e0ba8b21317600837",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "fixtures/1a30/FIXTURE_PROVENANCE.json",
+        "bytes": 2477,
+        "sha256": "9bf55b26a50e42632e66c1a163651ce538dfd2f81d4f90d423994c156beb9b23",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "fixtures/1a30/box.json",
+        "bytes": 298,
+        "sha256": "a871dbb0176bf094cec9e256e494beab852eee1f1da69cd238d922c27c2fa750",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "fixtures/1a30/query.sdf",
+        "bytes": 2275,
+        "sha256": "1200cde08a75bc2a3872f28d70612fedc67faa39f009e7b9e99bf752715f9187",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "fixtures/1a30/receptor.pdb",
+        "bytes": 122800,
+        "sha256": "a0fdd8ebb0112d71be2c645f49d568f67a1ae953fc4047a5d9aad26846853f2a",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "kite3",
+        "bytes": 345,
+        "sha256": "56eebc14269748cba01c15bde6e322c453a0099a682affb6aaa4cd2cf56c7bf7",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "kite3.cmd",
+        "bytes": 426,
+        "sha256": "0de60caa76575ee4283aae4eb917866295b8d7cb75fe31f76cd5b8196a0d5460",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "kite3.ps1",
+        "bytes": 428,
+        "sha256": "526167c4a5e94c4c35df9628c9ccefaa8ab4be41b9c465d638a12b5c208b1fb0",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "launcher/__init__.py",
+        "bytes": 151,
+        "sha256": "642b20c384c9e59451eeb397b968d3188c4f0e05443b974c7e16e2d6f6a6f33c",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "launcher/constants.py",
+        "bytes": 4336,
+        "sha256": "a9d8c78724f2cd54d963b28a1f0c2832a13e31cba019ca3271797540201e235e",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "launcher/gnina_stage2.py",
+        "bytes": 30714,
+        "sha256": "3c87e0d74c656521d94d5943c974518b992ee93c5ff3eb9256cb9dea293df294",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "launcher/kite3_cli.py",
+        "bytes": 62110,
+        "sha256": "00ff1deb543a6acb00d62ff45609978fdffc068d8d7c8b09aceffff872223c52",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "launcher/paths_and_wsl.py",
+        "bytes": 18995,
+        "sha256": "68c67876f1ac39ba5bd42c0d1b27275556cfef0137d0f4cbc434be5cc04296d8",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "presets/a.json",
+        "bytes": 667,
+        "sha256": "6dcae63b5d4de78039a7dca34ffb59c14cee99369fc40100931cd95fea8815f1",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "presets/a_cnn.json",
+        "bytes": 1489,
+        "sha256": "7e4a96d62adc3042c3dec402292bf49075108ae53b7862474e673475a2f9d368",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "presets/c1.json",
+        "bytes": 697,
+        "sha256": "fd15a948606f790318a8b891103d625f223901f9c47206c754bed7f3c33b276d",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "presets/c1_cnn.json",
+        "bytes": 1490,
+        "sha256": "81dfcc410ad2bbdf278564201eca8da4fdf273aea4490fee9993f1674a8a5285",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "pyproject.toml",
+        "bytes": 460,
+        "sha256": "f21960e30ad5cf2a8586c06bde8bbd4b14bed5f3fa3cb7874e0ce89c89824bd9",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/README.md",
+        "bytes": 16004,
+        "sha256": "11c61d6fe7f0f0b5769ffd06f351d1e71f5af3d71e0df350f88c0b831a3b7a73",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/THIRD_PARTY_MODELS_AND_DATASETS_LOCK.json",
+        "bytes": 26472,
+        "sha256": "b30237b3b5d87640ddbafedc9819b7d02cb5f1e6c43c45a8ba84f64ac79a4e32",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/THIRD_PARTY_MODELS_AND_DATASETS_LOCK.md",
+        "bytes": 15862,
+        "sha256": "89440ec532cee0ebe5f922a98ddfd46c9d95dcdb0ed38bc286692ca3d5cd658f",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/env/comparator_versions_pin.json",
+        "bytes": 13971,
+        "sha256": "7a5ee462d984b654d371e5547c4f68b2fd160eb5cedb96db70994ec2810f4080",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/env/python_analysis_requirements.txt",
+        "bytes": 1636,
+        "sha256": "15fc39b90f176abcc1ad376e252f463cbf07aa578d023c2d334facb7c8e5d1e0",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/env/r_analysis_packages.R",
+        "bytes": 1676,
+        "sha256": "6e68d64d01c31ff612d7c0df117c2e767fdf3228c0a33d2d2b28a81a2a16cbc7",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/historical_r06/HISTORICAL_R06_MANIFEST.json",
+        "bytes": 3959,
+        "sha256": "ad49f2d1e35ad3b5ae3c68aee35fbd6e5205d12c4edd1d47bab8f94e7eb4de01",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/historical_r06/README.md",
+        "bytes": 4768,
+        "sha256": "130c8e1a581aa662594c0abe380da886efcac495254c22a3eaa1adb6b25435b3",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/historical_r06/phase3b_posthoc_metadata_and_adapter_fixes.py",
+        "bytes": 52056,
+        "sha256": "ed1abc47741dc0483799e0372bde330f28954156c3cd51ab41b385f70e94f6fc",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/historical_r06/phase3b_run_controlled_speed_benchmark.py",
+        "bytes": 45377,
+        "sha256": "e5ad73c645ffda522e2e938dbc019fdd3a20b5dd209d70d339829bf37f0102a6",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/historical_r06/phase3b_run_hybrid_contiguous_e2e_and_merge.py",
+        "bytes": 43268,
+        "sha256": "816b5230361040911cb806ace9ee7471e854d86df4ec575f8e3c45c19f00319b",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/historical_r06/phase3b_wsl_hybrid_contiguous_e2e_helper.py",
+        "bytes": 27052,
+        "sha256": "0e89417fb8b8d9de24b7372f893c27e8262cb5a646a3c9873d426a207cc3df34",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/historical_r06/phase3b_wsl_speed_helper.py",
+        "bytes": 50105,
+        "sha256": "de3b855a20283fdd1593c0591b37ac71016634533efe603ad8399aaec71665da",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "reproducibility/scripts/reproduce_archived_tables_and_stats.py",
+        "bytes": 58465,
+        "sha256": "1c22367392370d27191c0eb78ac04b87fa125e96ae27dfc8f8947d01a25895ff",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "reproducibility/scripts/reproduce_manuscript_figures.py",
+        "bytes": 49888,
+        "sha256": "7280142b277ccd9209a0ad8be97913cab4381f46801625271140c87cf8c6a7ba",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "reproducibility/scripts/run_fresh_benchmark_recipes.py",
+        "bytes": 76554,
+        "sha256": "1873a4ebd655d07629309129dd5b655cdb1296e6c022ad0b1fdbb41e55a8a23e",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "reproducibility/scripts/test_reproducibility_drivers.py",
+        "bytes": 20582,
+        "sha256": "8763c34c83b29b293ea389881fdbae95958a1f23d5100eee178b25bbb3f2e71e",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "reproducibility/scripts/verify_reproducibility_bundle.py",
+        "bytes": 51661,
+        "sha256": "daa357eda82335f843d445cc13f886db868cfa496ed5f689d11ae114f83720d6",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "scripts/install_or_verify_gnina_v133.py",
+        "bytes": 5023,
+        "sha256": "138cdbd9beaddf99518cf94f7c559830168624b68f8d0313b7f29b8f492f1857",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "scripts/test_launcher_unit.py",
+        "bytes": 50243,
+        "sha256": "c8e527fe172be44492f7d4fb6b630bb52a4238928b0ff2da6c2e91713b8d65c7",
+        "mode_octal": "0755"
+      },
+      {
+        "relpath": "weights/WEIGHTS_MANIFEST.json",
+        "bytes": 1239,
+        "sha256": "a019aa5cc3208bf42f46e6d1f3ebdac4afcb34cf9795ef41711d678e213ca89c",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "weights/src/calibrated_weights.json",
+        "bytes": 2608,
+        "sha256": "5c4df40f36528ada67d18efbd5a5d89c12bb1fdf5842f260ef96d2a136a7666c",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "weights/src/track2/calibrated_weights.json",
+        "bytes": 2783,
+        "sha256": "ebc7e71a317bbc7359c4a562d6576fc21e8a9389101ddea420e97b5e2e92b69b",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "zenodo/FBENCH_DISK_AND_DEPOSIT_INVENTORY.json",
+        "bytes": 10517,
+        "sha256": "15e07315e9ad5a70ad8a99a29be418264ad8a9e858658fac89718fd7ce523d72",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "zenodo/PENDING_AUTHOR_FIELDS.json",
+        "bytes": 5930,
+        "sha256": "fcb391b3a14fa8458a8e4842cb94b1c5628f0fc94877268fdfa9f1ff6e94750c",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "zenodo/README.md",
+        "bytes": 4466,
+        "sha256": "a38de19d117573b0d8e8e72df67b863bf4e84073b56121e4b969572f274a87a9",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json",
+        "bytes": 7233,
+        "sha256": "ef7b0a120fb02f3453da6d73201a145b8863092cb5600d128bf147631c7ca9e9",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "zenodo/ZENODO_MANUSCRIPT_REPRODUCIBILITY_DEPOSIT_DRAFT.json",
+        "bytes": 73187,
+        "sha256": "97c7248f690eb4be9279cb9936a47cab7dc97438ebf1b99c7b92bf7957c6d050",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json",
+        "bytes": 6029,
+        "sha256": "a01d4323a5e6e9125ed83457d00f2f45b00653e5b5c4c658774199309d22800c",
+        "mode_octal": "0644"
+      },
+      {
+        "relpath": "zenodo/validate_zenodo_and_cff.py",
+        "bytes": 51917,
+        "sha256": "4dfc19516861911ae9e00bfdd019f48acf25e9799f2095dcb0392a4727d2919f",
+        "mode_octal": "0755"
+      }
+    ]
+  }
+}

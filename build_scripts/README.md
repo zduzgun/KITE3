@@ -1,0 +1,11 @@
+# KITE3 Source Build Scripts & Provenance Summary (`v1.1.0-bfhc01`)
+
+This directory contains portable relative build scripts for compiling the frozen KITE3 Rust crates under `../engines/` (`c1_windows_port`, `arm_a_windows_port`, and `bfhc01_rust_nms_helper`), the unified source diff between C1 and Arm A, and a self-contained build provenance summary.
+
+## Contents
+
+1. **`build_linux_x86_64.sh`** — Builds native Linux `x86_64` ELF executables (`kite3_c1`, `kite3_arm_a`, `bfhc01_rust_nms_helper`) using `cargo build --release --locked` and installs them into `../bin/linux-x86_64/` with `0755` permissions. Recommended when running on Linux distributions with `glibc < 2.34` or older pre-AVX2 CPUs.
+2. **`build_windows_x86_64_gnu.sh`** — Cross-compiles `kite3_c1.exe` and `kite3_arm_a.exe` from Linux/WSL2 targeting `x86_64-pc-windows-gnu` (`cargo build --release --locked --target x86_64-pc-windows-gnu`) and places them in `../bin/windows-x86_64/`.
+3. **`build_windows_x86_64_msvc.ps1`** — Convenience PowerShell script for building `kite3_c1.exe` and `kite3_arm_a.exe` natively on Windows using `cargo build --release --locked --target x86_64-pc-windows-msvc` (or `-TargetTriple x86_64-pc-windows-gnu`). Note: all validated Windows PE executables in this release were built with `x86_64-pc-windows-gnu` via `zig cc`; `build_windows_x86_64_msvc.ps1` is provided only as an unvalidated custom source-build alternative requiring separate user validation, not established equivalence.
+4. **`BUILD_PROVENANCE_SUMMARY.json`** — Self-contained provenance summary recording the original compiler/linker toolchain (`rustc 1.99.1 (58cf8f9c3 2026-10-13)`, `cargo 1.99.1`, `LLVM 23.1.1`, `zig cc / clang / LLD 20.1.2`), zero-line Linux-to-Windows port identity, the 5 changed files between `c1_windows_port` and `arm_a_windows_port` with before/after SHA-256 digests, honest attestation boundaries, and SHA-256 pins of the historical build ledgers.
+5. **`C1_VS_ARM_A_SOURCE_DIFF.patch`** — Unified source diff between `engines/c1_windows_port` and `engines/arm_a_windows_port` (14 of 19 files byte-identical; 5 files differ: `src/engine.rs`, `src/optimizer.rs`, `src/scoring.rs`, `src/track2/optimizer.rs`, `src/track2/scoring.rs`).

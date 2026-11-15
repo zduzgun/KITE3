@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_V1_1_0_BFHC01_ZENODO_SOFTWARE_DEPOSIT_DRAFT",
+  "remote_draft_created": false,
+  "zenodo_token_present": false,
+  "deposit_mode_note": "This file is a validated local Zenodo REST API deposit draft (POST /api/deposit/depositions payload under the 'metadata' key, cleanly separated from the local file upload manifest). Note that root .zenodo.json uses Zenodo's flat GitHub-integration schema (without an outer 'metadata' wrapper), whereas the Zenodo REST API requires the {'metadata': {...}} wrapper provided below.",
+  "metadata": {
+    "title": "KITE3: Budgeted Conformational Search and Pre-NMS Pose Selection for Protein-Ligand Docking",
+    "upload_type": "software",
+    "version": "1.1.0-bfhc01",
+    "license": "Apache-2.0",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Düzgün, Zekeriya"
+      }
+    ],
+    "description": "KITE3 (v1.1.0-bfhc01) is a dual-track torsion-manifold molecular docking engine written in Rust, supporting native ADADELTA (C1) and budget-matched L-BFGS (A) grid search arms, the frozen native S_R8 pose selector, and two-stage pre-NMS union pool rescoring with external frozen GNINA 1.3.3 (--score_only default_ensemble) followed by symmetry-aware greedy non-maximum suppression (C1+CNN and A+CNN).",
+    "keywords": [
+      "molecular docking",
+      "protein-ligand docking",
+      "torsion manifold optimization",
+      "pose selection",
+      "GNINA CNN rescoring",
+      "PoseBusters",
+      "Rust"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zduzgun/KITE3",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  },
+  "deposit_packaging_strategies": {
+    "strategy_a_multi_archive_binary_and_source_deposit": {
+      "description": "Direct Zenodo REST/Web upload attaching the portable Windows x86_64 bundle, portable Linux x86_64 bundle, clean source archive, and sealed V9 Reproducibility Capsule so end users can download prebuilt binaries directly from the Zenodo record.",
+      "swhid_note": "Because Zenodo only forwards single-archive software records (.zip or .tar.gz with a single top-level directory) to Software Heritage (SWHID), a multi-archive deposit mints a Zenodo DOI (10.5281/zenodo.<id>) without automatic SWHID ingestion.",
+      "target_release_archives": [
+        {
+          "filename": "kite3-v1.1.0-bfhc01-windows-x86_64.zip",
+          "role": "Portable Windows 10/11 x86_64 distribution (native PE32+ C1/A engines + WSL2 Linux Stage-2 bfhc01_rust_nms_helper + Python CLI launcher + frozen presets + 1A30 fixture + docs)"
+        },
+        {
+          "filename": "kite3-v1.1.0-bfhc01-linux-x86_64.tar.gz",
+          "role": "Portable Linux x86_64 distribution (native ELF64 C1/A engines + ELF64 bfhc01_rust_nms_helper + Python CLI launcher + frozen presets + 1A30 fixture + docs)"
+        },
+        {
+          "filename": "kite3-v1.1.0-bfhc01-source.zip",
+          "role": "Clean source-only archive (zero PE/ELF binaries) matching the GitHub repository tree"
+        },
+        {
+          "filename": "KITE3_BFHC01_V9_Reproducibility_Capsule.zip",
+          "sha256": "a7bd53f36981a4236ca842434f2e6357cad553a084f849bbd60b8b2de6cd20f6",
+          "size_bytes": 5743329,
+          "role": "Sealed 190-file V9 manuscript reproducibility capsule (source snapshot, summary CSVs, statistical audit scripts, and protocol manifests; zero binaries)"
+        }
+      ]
+    },
+    "strategy_b_github_webhook_or_single_archive_swhid_deposit": {
+      "description": "GitHub-Zenodo webhook release (or single-file upload of kite3-v1.1.0-bfhc01-source.zip) where prebuilt Windows/Linux binary archives are hosted as GitHub Release assets under tag v1.1.0-bfhc01 and the Zenodo software record contains a single source archive with a single top-level directory.",
+      "swhid_note": "Satisfies Zenodo's single-archive constraint for automatic Software Heritage (SWHID) archival."
+    }
+  },
+  "frozen_engine_and_weight_sha256_pins": {
+    "windows_x86_64_kite3_c1_exe": {
+      "relative_bundle_path": "bin/windows-x86_64/kite3_c1.exe",
+      "size_bytes": 3382784,
+      "sha256": "f18b63cbc71895ede5c3e7f93dbbb308460f12de7b9114a8f29f0d0f0e14811e"
+    },
+    "windows_x86_64_kite3_arm_a_exe": {
+      "relative_bundle_path": "bin/windows-x86_64/kite3_arm_a.exe",
+      "size_bytes": 3422208,
+      "sha256": "b7707554b80047e771da255f915a7e539ad5ee557ebb597361d06e9e6c2d4c7f"
+    },
+    "linux_x86_64_kite3_c1": {
+      "relative_bundle_path": "bin/linux-x86_64/kite3_c1",
+      "size_bytes": 3467288,
+      "sha256": "69c4f484bf52b961a0209d80feb7cd8c0bf90b5bb569e7c3eadeb7912b6e47eb"
+    },
+    "linux_x86_64_kite3_arm_a": {
+      "relative_bundle_path": "bin/linux-x86_64/kite3_arm_a",
+      "size_bytes": 3506480,
+      "sha256": "316aa8ee3c7ab8ee9d5b6c51e5fc9b90e481d8e6724a1c7836d91dc6af330694"
+    },
+    "linux_x86_64_bfhc01_rust_nms_helper": {
+      "relative_bundle_path": "bin/linux-x86_64/bfhc01_rust_nms_helper",
+      "size_bytes": 1412592,
+      "sha256": "5967b12f549e9c41b126a737937cf1b37cff95fa38303d706712ecfe507b9a16"
+    },
+    "weights_src_calibrated_weights_json": {
+      "relative_bundle_path": "weights/src/calibrated_weights.json",
+      "size_bytes": 2608,
+      "sha256": "5c4df40f36528ada67d18efbd5a5d89c12bb1fdf5842f260ef96d2a136a7666c"
+    },
+    "weights_src_track2_calibrated_weights_json": {
+      "relative_bundle_path": "weights/src/track2/calibrated_weights.json",
+      "size_bytes": 2783,
+      "sha256": "ebc7e71a317bbc7359c4a562d6576fc21e8a9389101ddea420e97b5e2e92b69b"
+    },
+    "external_not_redistributed_gnina_v1_3_3_reference": {
+      "official_release_url": "https://github.com/gnina/gnina/releases/download/v1.3.3/gnina.cuda12.8.static",
+      "git_commit": "6fe1ce2",
+      "size_bytes": 2056131000,
+      "sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+      "redistributed_in_kite3": false
+    }
+  }
+}

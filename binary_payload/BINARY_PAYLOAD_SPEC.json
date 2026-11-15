@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_BINARY_PAYLOAD_SPEC",
+  "release_version": "1.1.0-bfhc01",
+  "generated_at_utc": "2026-11-15T20:32:46.954447+00:00",
+  "tracked_repository_policy": {
+    "binaries_committed_to_git": false,
+    "rationale": "To keep the git source repository clean and deterministic, compiled PE32+ (.exe) and ELF64 binaries are never stored inside tracked binary_payload/. Instead, cold-copied, SHA-256-verified frozen binaries are staged in the release candidate assembler inputs (bin/<platform>/) and injected into the platform release archives during archive assembly."
+  },
+  "archive_packaging_matrix": {
+    "kite3-v1.1.0-bfhc01-windows-x86_64.zip": {
+      "included_binaries": [
+        "bin/windows-x86_64/kite3_c1.exe",
+        "bin/windows-x86_64/kite3_arm_a.exe",
+        "bin/linux-x86_64/bfhc01_rust_nms_helper"
+      ],
+      "rationale": "Includes native Windows x86_64 PE32+ docking engines for C1 and Arm A, plus the Linux x86_64 ELF64 bfhc01_rust_nms_helper binary so that Windows C1+CNN and A+CNN modes can execute Stage-2 CNN pool preparation and select-b3 symmetry NMS inside WSL2 alongside external GNINA v1.3.3."
+    },
+    "kite3-v1.1.0-bfhc01-linux-x86_64.tar.gz": {
+      "included_binaries": [
+        "bin/linux-x86_64/kite3_c1",
+        "bin/linux-x86_64/kite3_arm_a",
+        "bin/linux-x86_64/bfhc01_rust_nms_helper"
+      ],
+      "file_mode_octal": "0755",
+      "rationale": "Includes native Linux x86_64 ELF64 docking engines for C1 and Arm A and the bfhc01_rust_nms_helper binary with executable permissions (0755)."
+    },
+    "kite3-v1.1.0-bfhc01-source.zip": {
+      "included_binaries": [],
+      "rationale": "Clean source-only archive containing engines/, weights/, build_scripts/, launcher/, presets/, fixtures/, scripts/, docs/, zenodo/, and metadata without compiled PE/ELF blobs."
+    }
+  },
+  "frozen_binaries": [
+    {
+      "id": "c1_windows_pe",
+      "archive_relpath": "bin/windows-x86_64/kite3_c1.exe",
+      "source_crate": "engines/c1_windows_port",
+      "format": "PE32+ executable (console) x86-64",
+      "bytes": 3382784,
+      "sha256": "f18b63cbc71895ede5c3e7f93dbbb308460f12de7b9114a8f29f0d0f0e14811e",
+      "included_in_windows_zip": true,
+      "included_in_linux_targz": false
+    },
+    {
+      "id": "arm_a_windows_pe",
+      "archive_relpath": "bin/windows-x86_64/kite3_arm_a.exe",
+      "source_crate": "engines/arm_a_windows_port",
+      "format": "PE32+ executable (console) x86-64",
+      "bytes": 3422208,
+      "sha256": "b7707554b80047e771da255f915a7e539ad5ee557ebb597361d06e9e6c2d4c7f",
+      "included_in_windows_zip": true,
+      "included_in_linux_targz": false
+    },
+    {
+      "id": "c1_linux_elf",
+      "archive_relpath": "bin/linux-x86_64/kite3_c1",
+      "source_crate": "engines/c1_windows_port",
+      "format": "ELF 64-bit LSB PIE executable, x86-64",
+      "bytes": 3467288,
+      "sha256": "69c4f484bf52b961a0209d80feb7cd8c0bf90b5bb569e7c3eadeb7912b6e47eb",
+      "chmod": "0755",
+      "included_in_windows_zip": false,
+      "included_in_linux_targz": true
+    },
+    {
+      "id": "arm_a_linux_elf",
+      "archive_relpath": "bin/linux-x86_64/kite3_arm_a",
+      "source_crate": "engines/arm_a_windows_port",
+      "format": "ELF 64-bit LSB PIE executable, x86-64",
+      "bytes": 3506480,
+      "sha256": "316aa8ee3c7ab8ee9d5b6c51e5fc9b90e481d8e6724a1c7836d91dc6af330694",
+      "chmod": "0755",
+      "included_in_windows_zip": false,
+      "included_in_linux_targz": true
+    },
+    {
+      "id": "nms_helper_linux_elf",
+      "archive_relpath": "bin/linux-x86_64/bfhc01_rust_nms_helper",
+      "source_crate": "engines/bfhc01_rust_nms_helper",
+      "format": "ELF 64-bit LSB PIE executable, x86-64",
+      "bytes": 1412592,
+      "sha256": "5967b12f549e9c41b126a737937cf1b37cff95fa38303d706712ecfe507b9a16",
+      "chmod": "0755",
+      "included_in_windows_zip": true,
+      "included_in_linux_targz": true
+    }
+  ],
+  "external_gnina_v1_3_3_reference_asset": {
+    "redistributed_in_kite3_archives": false,
+    "release_page": "https://github.com/gnina/gnina/releases/tag/v1.3.3",
+    "asset_name": "gnina.cuda12.8.static",
+    "download_url": "https://github.com/gnina/gnina/releases/download/v1.3.3/gnina.cuda12.8.static",
+    "bytes": 2056131000,
+    "sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+    "runtime_shared_library_requirement": "Despite .static in gnina.cuda12.8.static, the binary dynamically requires CUDA 12.8 / cuDNN 9 shared libraries (specifically libcudnn.so.9) via LD_LIBRARY_PATH or --gnina-env-json / KITE3_GNINA_ENV_JSON / sibling env.json."
+  }
+}

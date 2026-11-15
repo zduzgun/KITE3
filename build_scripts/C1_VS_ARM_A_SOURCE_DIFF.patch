@@ -1,0 +1,675 @@
+--- c1/src/engine.rs
++++ arm_a/src/engine.rs
+@@ -200,6 +200,12 @@
+     pub t2_clash_polish_ms: f64,
+     #[serde(default)]
+     pub t2_clash_polish_candidate_count: usize,
++    #[serde(default)]
++    pub grid_evalcount: u64,
++    #[serde(default)]
++    pub grid_grad_evalcount: u64,
++    #[serde(default)]
++    pub exact_evalcount: u64,
+ }
+ 
+ fn default_eclipsed_rotor_tau_engine() -> f64 {
+@@ -276,6 +282,12 @@
+     pub dual_track_enabled: bool,
+     pub cavity_centroid_shift: f64,
+     pub elapsed_seconds: f64,
++    #[serde(default)]
++    pub grid_evalcount: u64,
++    #[serde(default)]
++    pub grid_grad_evalcount: u64,
++    #[serde(default)]
++    pub exact_evalcount: u64,
+     #[serde(default)]
+     pub stage_timings_ms: StageTimingsMs,
+ }
+@@ -716,6 +728,7 @@
+         pocket_center: [f64; 3],
+         pocket_radius: f64,
+     ) -> DockingResult {
++        crate::optimizer::reset_eval_counters();
+         let t0 = Instant::now();
+         let (
+             mut poses,
+@@ -1323,6 +1336,11 @@
+             .copied()
+             .unwrap_or(0.0);
+         stage_timings_ms.rerank_nms_affinity_ms = t_rr_start.elapsed().as_secs_f64() * 1000.0;
++        let (grid_evalcount, grid_grad_evalcount, exact_evalcount) =
++            crate::optimizer::get_eval_counters();
++        stage_timings_ms.grid_evalcount = grid_evalcount;
++        stage_timings_ms.grid_grad_evalcount = grid_grad_evalcount;
++        stage_timings_ms.exact_evalcount = exact_evalcount;
+         let elapsed = t0.elapsed().as_secs_f64();
+ 
+         DockingResult {
+@@ -1356,6 +1374,9 @@
+             dual_track_enabled: run_dual_track,
+             cavity_centroid_shift: cavity_shift,
+             elapsed_seconds: elapsed,
++            grid_evalcount,
++            grid_grad_evalcount,
++            exact_evalcount,
+             stage_timings_ms,
+         }
+     }
+--- c1/src/optimizer.rs
++++ arm_a/src/optimizer.rs
+@@ -8,6 +8,40 @@
+ use serde::{Deserialize, Serialize};
+ use std::collections::VecDeque;
+ use std::f64::consts::PI;
++use std::sync::atomic::{AtomicU64, Ordering};
++
++static GRID_EVAL_COUNT: AtomicU64 = AtomicU64::new(0);
++static GRID_GRAD_EVAL_COUNT: AtomicU64 = AtomicU64::new(0);
++static EXACT_EVAL_COUNT: AtomicU64 = AtomicU64::new(0);
++
++#[inline]
++pub fn reset_eval_counters() {
++    GRID_EVAL_COUNT.store(0, Ordering::Relaxed);
++    GRID_GRAD_EVAL_COUNT.store(0, Ordering::Relaxed);
++    EXACT_EVAL_COUNT.store(0, Ordering::Relaxed);
++}
++
++#[inline]
++pub fn record_grid_eval(need_grad: bool) {
++    GRID_EVAL_COUNT.fetch_add(1, Ordering::Relaxed);
++    if need_grad {
++        GRID_GRAD_EVAL_COUNT.fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++#[inline]
++pub fn record_exact_eval() {
++    EXACT_EVAL_COUNT.fetch_add(1, Ordering::Relaxed);
++}
++
++#[inline]
++pub fn get_eval_counters() -> (u64, u64, u64) {
++    (
++        GRID_EVAL_COUNT.load(Ordering::Relaxed),
++        GRID_GRAD_EVAL_COUNT.load(Ordering::Relaxed),
++        EXACT_EVAL_COUNT.load(Ordering::Relaxed),
++    )
++}
+ 
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+ pub struct OptimizerConfig {
+@@ -310,7 +344,174 @@
+         (lig_coords, bd.total, grad_q)
+     }
+ 
+-    /// Parallel ADADELTA local minimization across all walkers in `q_init`.
++    /// Budget-equalized short-memory manifold L-BFGS (`m = 5`) on the unchanged fast trilinear grid
++    /// with bounded Armijo backtracking line search and hard per-walker evaluation cap `max_grid_evals`.
++    pub fn run_lbfgs_grid_budgeted(
++        &self,
++        q_start: &[f64],
++        max_grid_evals: usize,
++    ) -> (Vec<f64>, f64, usize, usize) {
++        let d = self.manifold.dim();
++        let m = 5usize;
++        let mut q = q_start.to_vec();
++        for j in 6..d {
++            q[j] = wrap_angle(q[j]);
++        }
++        if max_grid_evals == 0 {
++            return (q, 0.0, 0, 0);
++        }
++
++        let (_, mut f_val, mut grad) = self.evaluate_state_with_grad(&q, true, None, true);
++        let mut evals_used = 1usize;
++        let mut grad_evals_used = 1usize;
++
++        let mut best_q = q.clone();
++        let mut best_f = f_val;
++
++        let mut s_hist: VecDeque<Vec<f64>> = VecDeque::with_capacity(m);
++        let mut y_hist: VecDeque<Vec<f64>> = VecDeque::with_capacity(m);
++        let mut rho_hist: VecDeque<f64> = VecDeque::with_capacity(m);
++
++        while evals_used < max_grid_evals {
++            let g_norm: f64 = grad.iter().map(|&g| g * g).sum::<f64>().sqrt();
++            if g_norm < 1e-4 || !g_norm.is_finite() {
++                break;
++            }
++
++            let mut q_dir = grad.clone();
++            let k_hist = s_hist.len();
++            let mut alphas = vec![0.0_f64; k_hist];
++            for i in (0..k_hist).rev() {
++                let s_i = &s_hist[i];
++                let y_i = &y_hist[i];
++                let a_i = rho_hist[i]
++                    * s_i
++                        .iter()
++                        .zip(q_dir.iter())
++                        .map(|(&s, &qd)| s * qd)
++                        .sum::<f64>();
++                alphas[i] = a_i;
++                for j in 0..d {
++                    q_dir[j] -= a_i * y_i[j];
++                }
++            }
++
++            let gamma = if k_hist > 0 {
++                let s_last = &s_hist[k_hist - 1];
++                let y_last = &y_hist[k_hist - 1];
++                let sy: f64 = s_last.iter().zip(y_last.iter()).map(|(&s, &y)| s * y).sum();
++                let yy: f64 = y_last.iter().map(|&y| y * y).sum();
++                if yy > 1e-12 && sy > 1e-12 {
++                    (sy / yy).clamp(1e-3, 1.0)
++                } else {
++                    0.15
++                }
++            } else {
++                (0.25 / g_norm.max(1.0)).clamp(1e-3, 0.25)
++            };
++
++            let mut r_dir: Vec<f64> = q_dir.iter().map(|&qd| gamma * qd).collect();
++            for i in 0..k_hist {
++                let s_i = &s_hist[i];
++                let y_i = &y_hist[i];
++                let b_i = rho_hist[i]
++                    * y_i
++                        .iter()
++                        .zip(r_dir.iter())
++                        .map(|(&y, &rd)| y * rd)
++                        .sum::<f64>();
++                let diff = alphas[i] - b_i;
++                for j in 0..d {
++                    r_dir[j] += s_i[j] * diff;
++                }
++            }
++
++            let mut dir: Vec<f64> = r_dir.iter().map(|&r| -r).collect();
++            let mut dg: f64 = dir.iter().zip(grad.iter()).map(|(&p_j, &g_j)| p_j * g_j).sum();
++            if dg >= -1e-12 || !dg.is_finite() {
++                s_hist.clear();
++                y_hist.clear();
++                rho_hist.clear();
++                let fallback_scale = (0.25 / g_norm.max(1.0)).clamp(1e-3, 0.25);
++                dir = grad.iter().map(|&g| -fallback_scale * g).collect();
++                dg = dir.iter().zip(grad.iter()).map(|(&p_j, &g_j)| p_j * g_j).sum();
++            }
++
++            let dir_norm: f64 = dir.iter().map(|&x| x * x).sum::<f64>().sqrt();
++            if dir_norm > 1.25 {
++                let sc = 1.25 / dir_norm;
++                for x in &mut dir {
++                    *x *= sc;
++                }
++                dg *= sc;
++            }
++
++            let mut step_alpha = 1.0_f64;
++            let c1 = 1e-4_f64;
++            let mut accepted: Option<(Vec<f64>, f64, Vec<f64>)> = None;
++            for _ls in 0..4 {
++                if evals_used >= max_grid_evals {
++                    break;
++                }
++                let mut q_try = vec![0.0_f64; d];
++                for j in 0..d {
++                    q_try[j] = q[j] + step_alpha * dir[j];
++                }
++                for j in 6..d {
++                    q_try[j] = wrap_angle(q_try[j]);
++                }
++
++                let (_, f_try, g_try) = self.evaluate_state_with_grad(&q_try, true, None, true);
++                evals_used += 1;
++                grad_evals_used += 1;
++
++                if f_try.is_finite() && f_try < best_f {
++                    best_f = f_try;
++                    best_q.clone_from(&q_try);
++                }
++                if f_try.is_finite() && f_try <= f_val + c1 * step_alpha * dg {
++                    accepted = Some((q_try, f_try, g_try));
++                    break;
++                }
++                step_alpha *= 0.35;
++            }
++
++            if let Some((q_next, f_next, g_next)) = accepted {
++                let mut s_vec = vec![0.0_f64; d];
++                let mut y_vec = vec![0.0_f64; d];
++                for j in 0..d {
++                    s_vec[j] = if j >= 6 {
++                        wrap_angle(q_next[j] - q[j])
++                    } else {
++                        q_next[j] - q[j]
++                    };
++                    y_vec[j] = g_next[j] - grad[j];
++                }
++                let sy: f64 = s_vec.iter().zip(y_vec.iter()).map(|(&s, &y)| s * y).sum();
++                if sy > 1e-10 && sy.is_finite() {
++                    if s_hist.len() == m {
++                        s_hist.pop_front();
++                        y_hist.pop_front();
++                        rho_hist.pop_front();
++                    }
++                    s_hist.push_back(s_vec);
++                    y_hist.push_back(y_vec);
++                    rho_hist.push_back(1.0 / sy);
++                }
++                q = q_next;
++                f_val = f_next;
++                grad = g_next;
++            } else {
++                break;
++            }
++        }
++
++        (best_q, best_f, evals_used, grad_evals_used)
++    }
++
++    /// Parallel local minimization across all walkers in `q_init`.
++    /// When `use_grid == true`, runs budget-equalized short-memory manifold L-BFGS (`max_grid_evals = num_steps + 2`).
++    /// When `use_grid == false`, runs the exact unchanged ADADELTA loop.
+     pub fn batched_adadelta_relax(
+         &self,
+         q_init: &[Vec<f64>],
+@@ -321,6 +522,24 @@
+         let cfg = &self.config;
+         let d = self.manifold.dim();
+         let use_grid = use_fast_grid && weights_override.is_none() && self.fast_grid.is_some();
++
++        if use_grid {
++            let max_grid_evals = num_steps + 2;
++            let results: Vec<(Vec<f64>, f64)> = q_init
++                .par_iter()
++                .map(|q0| {
++                    let (best_q, best_f, _, _) = self.run_lbfgs_grid_budgeted(q0, max_grid_evals);
++                    (best_q, best_f)
++                })
++                .collect();
++            let mut best_qs = Vec::with_capacity(results.len());
++            let mut best_es = Vec::with_capacity(results.len());
++            for (q, e) in results {
++                best_qs.push(q);
++                best_es.push(e);
++            }
++            return (best_qs, best_es);
++        }
+ 
+         let mut scale_vec = vec![1.0_f64; d];
+         scale_vec[0] = cfg.step_scale_tr;
+@@ -1664,3 +1883,133 @@
+         (poses_s3, e_fin, q_s3)
+     }
+ }
++
++#[cfg(test)]
++mod vg02_arm_a_tests {
++    use super::*;
++    use crate::io::{parameterize_coordinates, MoleculeTopology};
++
++    fn build_synthetic_receptor_and_ligand() -> (MoleculeTopology, MoleculeTopology, [f64; 3]) {
++        let pocket_center = [0.0_f64, 0.0_f64, 0.0_f64];
++        let rec_coords = vec![
++            [-4.2, 0.0, 0.0],
++            [4.2, 0.0, 0.0],
++            [0.0, -4.2, 0.0],
++            [0.0, 4.2, 0.0],
++            [0.0, 0.0, -4.2],
++            [0.0, 0.0, 4.2],
++            [-3.0, -3.0, 0.0],
++            [3.0, 3.0, 0.0],
++        ];
++        let rec_z = vec![6, 6, 8, 7, 6, 8, 6, 7];
++        let rec = parameterize_coordinates(rec_coords, rec_z, None, None, None, None);
++
++        let lig_coords = vec![
++            [-1.8, -0.4, 0.1],
++            [-0.4, 0.2, -0.1],
++            [0.9, -0.3, 0.2],
++            [2.2, 0.4, -0.2],
++            [3.4, -0.2, 0.3],
++        ];
++        let lig_z = vec![8, 6, 6, 6, 7];
++        let lig_bonds = vec![[0, 1], [1, 2], [2, 3], [3, 4]];
++        let lig_rot = vec![[1, 2], [2, 3]];
++        let lig = parameterize_coordinates(
++            lig_coords,
++            lig_z,
++            Some(lig_bonds),
++            Some(lig_rot),
++            None,
++            None,
++        );
++        (rec, lig, pocket_center)
++    }
++
++    #[test]
++    fn vg02_arm_a_c1_adadelta_grid_budget_formula_and_exact_branch_untouched() {
++        let cfg = OptimizerConfig::default();
++        let c1_init_evals = cfg.adadelta_steps + 2;
++        let c1_cycle_evals = (cfg.adadelta_steps / 2) + 2;
++        let c1_total_per_walker = c1_init_evals + cfg.bpmc_cycles * c1_cycle_evals;
++        assert_eq!(c1_init_evals, 52);
++        assert_eq!(c1_cycle_evals, 27);
++        assert_eq!(c1_total_per_walker, 133);
++
++        let (rec, lig, center) = build_synthetic_receptor_and_ligand();
++        let manifold = TorsionManifold::new(&lig, false);
++        let weights = ScoringWeights::trajectory_defaults();
++        let sf = KITE3ScoringFunction::new(rec, lig, Some(weights), Some(center));
++        let opt = ManifoldDockingOptimizer::new(&manifold, &sf, cfg, None, Some(center));
++
++        reset_eval_counters();
++        let q0 = vec![vec![0.35, -0.25, 0.15, 0.10, -0.15, 0.08, 0.40, -0.55]];
++        let (_qs, _es) = opt.batched_adadelta_relax(&q0, 10, false, None);
++        let (g_cnt, gg_cnt, ex_cnt) = get_eval_counters();
++        assert_eq!(g_cnt, 0);
++        assert_eq!(gg_cnt, 0);
++        assert_eq!(ex_cnt, 12);
++    }
++
++    #[test]
++    fn vg02_arm_a_lbfgs_grid_strict_budget_and_descent() {
++        let (rec, lig, center) = build_synthetic_receptor_and_ligand();
++        let manifold = TorsionManifold::new(&lig, false);
++        let weights = ScoringWeights::trajectory_defaults();
++        let grid = TrilinearGrid::from_receptor(&rec, center, 22.0, 0.45, Some(&weights));
++        let sf = KITE3ScoringFunction::new(rec, lig, Some(weights), Some(center));
++        let cfg = OptimizerConfig::default();
++        let opt = ManifoldDockingOptimizer::new(&manifold, &sf, cfg, Some(&grid), Some(center));
++
++        let q_init_single = vec![1.35, -1.10, 0.85, 0.45, -0.35, 0.25, 3.80, -4.10];
++        let (_, f0, _) = opt.evaluate_state_with_grad(&q_init_single, true, None, false);
++
++        reset_eval_counters();
++        let (q50, f50, used50, g_used50) = opt.run_lbfgs_grid_budgeted(&q_init_single, 52);
++        let (g_cnt50, gg_cnt50, ex_cnt50) = get_eval_counters();
++        assert!(used50 >= 1 && used50 <= 52, "used50={used50} exceeded 52");
++        assert_eq!(used50, g_used50);
++        assert_eq!(g_cnt50, used50 as u64);
++        assert_eq!(gg_cnt50, g_used50 as u64);
++        assert_eq!(ex_cnt50, 0);
++        assert!(
++            f50 < f0,
++            "Expected L-BFGS grid energy descent: f50={f50} vs f0={f0}"
++        );
++        for &ang in &q50[6..] {
++            assert!(
++                (-PI..=PI).contains(&ang),
++                "Torsion angle {ang} not wrapped to [-PI, PI]"
++            );
++        }
++
++        reset_eval_counters();
++        let (_q25, f25, used25, g_used25) = opt.run_lbfgs_grid_budgeted(&q_init_single, 27);
++        let (g_cnt25, gg_cnt25, _) = get_eval_counters();
++        assert!(used25 >= 1 && used25 <= 27, "used25={used25} exceeded 27");
++        assert_eq!(used25, g_used25);
++        assert_eq!(g_cnt25, used25 as u64);
++        assert_eq!(gg_cnt25, g_used25 as u64);
++        assert!(f25 < f0, "Expected L-BFGS 27-budget descent: f25={f25} vs f0={f0}");
++
++        // Verify batched_adadelta_relax(..., num_steps, true, None) across multiple walkers
++        let batch_q = vec![
++            q_init_single.clone(),
++            vec![-0.95, 0.80, -0.70, -0.30, 0.40, -0.20, 1.20, -1.10],
++        ];
++        reset_eval_counters();
++        let (qs_b50, es_b50) = opt.batched_adadelta_relax(&batch_q, 50, true, None);
++        let (g_b50, gg_b50, ex_b50) = get_eval_counters();
++        assert_eq!(qs_b50.len(), 2);
++        assert_eq!(es_b50.len(), 2);
++        assert!(g_b50 <= 2 * 52, "Batch 50-step grid evals {g_b50} > 104");
++        assert_eq!(g_b50, gg_b50);
++        assert_eq!(ex_b50, 0);
++
++        reset_eval_counters();
++        let (_qs_b25, _es_b25) = opt.batched_adadelta_relax(&batch_q, 25, true, None);
++        let (g_b25, gg_b25, ex_b25) = get_eval_counters();
++        assert!(g_b25 <= 2 * 27, "Batch 25-step grid evals {g_b25} > 54");
++        assert_eq!(g_b25, gg_b25);
++        assert_eq!(ex_b25, 0);
++    }
++}
+--- c1/src/scoring.rs
++++ arm_a/src/scoring.rs
+@@ -1108,6 +1108,7 @@
+         grid: &TrilinearGrid,
+         need_grad: bool,
+     ) -> (f64, Vec<[f64; 3]>) {
++        crate::optimizer::record_grid_eval(need_grad);
+         let n_lig = lig_coords.len();
+         let w = &self.weights;
+         let rotor_scale = 1.0 + w.w_rot_entropy * (self.ligand.num_torsions() as f64);
+@@ -1216,6 +1217,7 @@
+         pocket_center_override: Option<[f64; 3]>,
+         need_grad: bool,
+     ) -> (EnergyBreakdown, Vec<[f64; 3]>) {
++        crate::optimizer::record_exact_eval();
+         let w = weights_override.unwrap_or(&self.weights);
+         let n_lig = lig_coords.len();
+         let n_rec = self.receptor.num_atoms();
+--- c1/src/track2/optimizer.rs
++++ arm_a/src/track2/optimizer.rs
+@@ -310,7 +310,174 @@
+         (lig_coords, bd.total, grad_q)
+     }
+ 
+-    /// Parallel ADADELTA local minimization across all walkers in `q_init`.
++    /// Budget-equalized short-memory manifold L-BFGS (`m = 5`) on the unchanged fast trilinear grid
++    /// with bounded Armijo backtracking line search and hard per-walker evaluation cap `max_grid_evals`.
++    pub fn run_lbfgs_grid_budgeted(
++        &self,
++        q_start: &[f64],
++        max_grid_evals: usize,
++    ) -> (Vec<f64>, f64, usize, usize) {
++        let d = self.manifold.dim();
++        let m = 5usize;
++        let mut q = q_start.to_vec();
++        for j in 6..d {
++            q[j] = wrap_angle(q[j]);
++        }
++        if max_grid_evals == 0 {
++            return (q, 0.0, 0, 0);
++        }
++
++        let (_, mut f_val, mut grad) = self.evaluate_state_with_grad(&q, true, None, true);
++        let mut evals_used = 1usize;
++        let mut grad_evals_used = 1usize;
++
++        let mut best_q = q.clone();
++        let mut best_f = f_val;
++
++        let mut s_hist: VecDeque<Vec<f64>> = VecDeque::with_capacity(m);
++        let mut y_hist: VecDeque<Vec<f64>> = VecDeque::with_capacity(m);
++        let mut rho_hist: VecDeque<f64> = VecDeque::with_capacity(m);
++
++        while evals_used < max_grid_evals {
++            let g_norm: f64 = grad.iter().map(|&g| g * g).sum::<f64>().sqrt();
++            if g_norm < 1e-4 || !g_norm.is_finite() {
++                break;
++            }
++
++            let mut q_dir = grad.clone();
++            let k_hist = s_hist.len();
++            let mut alphas = vec![0.0_f64; k_hist];
++            for i in (0..k_hist).rev() {
++                let s_i = &s_hist[i];
++                let y_i = &y_hist[i];
++                let a_i = rho_hist[i]
++                    * s_i
++                        .iter()
++                        .zip(q_dir.iter())
++                        .map(|(&s, &qd)| s * qd)
++                        .sum::<f64>();
++                alphas[i] = a_i;
++                for j in 0..d {
++                    q_dir[j] -= a_i * y_i[j];
++                }
++            }
++
++            let gamma = if k_hist > 0 {
++                let s_last = &s_hist[k_hist - 1];
++                let y_last = &y_hist[k_hist - 1];
++                let sy: f64 = s_last.iter().zip(y_last.iter()).map(|(&s, &y)| s * y).sum();
++                let yy: f64 = y_last.iter().map(|&y| y * y).sum();
++                if yy > 1e-12 && sy > 1e-12 {
++                    (sy / yy).clamp(1e-3, 1.0)
++                } else {
++                    0.15
++                }
++            } else {
++                (0.25 / g_norm.max(1.0)).clamp(1e-3, 0.25)
++            };
++
++            let mut r_dir: Vec<f64> = q_dir.iter().map(|&qd| gamma * qd).collect();
++            for i in 0..k_hist {
++                let s_i = &s_hist[i];
++                let y_i = &y_hist[i];
++                let b_i = rho_hist[i]
++                    * y_i
++                        .iter()
++                        .zip(r_dir.iter())
++                        .map(|(&y, &rd)| y * rd)
++                        .sum::<f64>();
++                let diff = alphas[i] - b_i;
++                for j in 0..d {
++                    r_dir[j] += s_i[j] * diff;
++                }
++            }
++
++            let mut dir: Vec<f64> = r_dir.iter().map(|&r| -r).collect();
++            let mut dg: f64 = dir.iter().zip(grad.iter()).map(|(&p_j, &g_j)| p_j * g_j).sum();
++            if dg >= -1e-12 || !dg.is_finite() {
++                s_hist.clear();
++                y_hist.clear();
++                rho_hist.clear();
++                let fallback_scale = (0.25 / g_norm.max(1.0)).clamp(1e-3, 0.25);
++                dir = grad.iter().map(|&g| -fallback_scale * g).collect();
++                dg = dir.iter().zip(grad.iter()).map(|(&p_j, &g_j)| p_j * g_j).sum();
++            }
++
++            let dir_norm: f64 = dir.iter().map(|&x| x * x).sum::<f64>().sqrt();
++            if dir_norm > 1.25 {
++                let sc = 1.25 / dir_norm;
++                for x in &mut dir {
++                    *x *= sc;
++                }
++                dg *= sc;
++            }
++
++            let mut step_alpha = 1.0_f64;
++            let c1 = 1e-4_f64;
++            let mut accepted: Option<(Vec<f64>, f64, Vec<f64>)> = None;
++            for _ls in 0..4 {
++                if evals_used >= max_grid_evals {
++                    break;
++                }
++                let mut q_try = vec![0.0_f64; d];
++                for j in 0..d {
++                    q_try[j] = q[j] + step_alpha * dir[j];
++                }
++                for j in 6..d {
++                    q_try[j] = wrap_angle(q_try[j]);
++                }
++
++                let (_, f_try, g_try) = self.evaluate_state_with_grad(&q_try, true, None, true);
++                evals_used += 1;
++                grad_evals_used += 1;
++
++                if f_try.is_finite() && f_try < best_f {
++                    best_f = f_try;
++                    best_q.clone_from(&q_try);
++                }
++                if f_try.is_finite() && f_try <= f_val + c1 * step_alpha * dg {
++                    accepted = Some((q_try, f_try, g_try));
++                    break;
++                }
++                step_alpha *= 0.35;
++            }
++
++            if let Some((q_next, f_next, g_next)) = accepted {
++                let mut s_vec = vec![0.0_f64; d];
++                let mut y_vec = vec![0.0_f64; d];
++                for j in 0..d {
++                    s_vec[j] = if j >= 6 {
++                        wrap_angle(q_next[j] - q[j])
++                    } else {
++                        q_next[j] - q[j]
++                    };
++                    y_vec[j] = g_next[j] - grad[j];
++                }
++                let sy: f64 = s_vec.iter().zip(y_vec.iter()).map(|(&s, &y)| s * y).sum();
++                if sy > 1e-10 && sy.is_finite() {
++                    if s_hist.len() == m {
++                        s_hist.pop_front();
++                        y_hist.pop_front();
++                        rho_hist.pop_front();
++                    }
++                    s_hist.push_back(s_vec);
++                    y_hist.push_back(y_vec);
++                    rho_hist.push_back(1.0 / sy);
++                }
++                q = q_next;
++                f_val = f_next;
++                grad = g_next;
++            } else {
++                break;
++            }
++        }
++
++        (best_q, best_f, evals_used, grad_evals_used)
++    }
++
++    /// Parallel local minimization across all walkers in `q_init`.
++    /// When `use_grid == true`, runs budget-equalized short-memory manifold L-BFGS (`max_grid_evals = num_steps + 2`).
++    /// When `use_grid == false`, runs the exact unchanged ADADELTA loop.
+     pub fn batched_adadelta_relax(
+         &self,
+         q_init: &[Vec<f64>],
+@@ -321,6 +488,24 @@
+         let cfg = &self.config;
+         let d = self.manifold.dim();
+         let use_grid = use_fast_grid && weights_override.is_none() && self.fast_grid.is_some();
++
++        if use_grid {
++            let max_grid_evals = num_steps + 2;
++            let results: Vec<(Vec<f64>, f64)> = q_init
++                .par_iter()
++                .map(|q0| {
++                    let (best_q, best_f, _, _) = self.run_lbfgs_grid_budgeted(q0, max_grid_evals);
++                    (best_q, best_f)
++                })
++                .collect();
++            let mut best_qs = Vec::with_capacity(results.len());
++            let mut best_es = Vec::with_capacity(results.len());
++            for (q, e) in results {
++                best_qs.push(q);
++                best_es.push(e);
++            }
++            return (best_qs, best_es);
++        }
+ 
+         let mut scale_vec = vec![1.0_f64; d];
+         scale_vec[0] = cfg.step_scale_tr;
+--- c1/src/track2/scoring.rs
++++ arm_a/src/track2/scoring.rs
+@@ -1169,6 +1169,7 @@
+         grid: &TrilinearGrid,
+         need_grad: bool,
+     ) -> (f64, Vec<[f64; 3]>) {
++        crate::optimizer::record_grid_eval(need_grad);
+         let n_lig = lig_coords.len();
+         let w = &self.weights;
+         let rotor_scale = 1.0 + w.w_rot_entropy * (self.ligand.num_torsions() as f64);
+@@ -1286,6 +1287,7 @@
+         pocket_center_override: Option<[f64; 3]>,
+         need_grad: bool,
+     ) -> (EnergyBreakdown, Vec<[f64; 3]>) {
++        crate::optimizer::record_exact_eval();
+         let w = weights_override.unwrap_or(&self.weights);
+         let n_lig = lig_coords.len();
+         let n_rec = self.receptor.num_atoms();

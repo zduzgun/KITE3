@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_FBENCH_DISK_AND_DEPOSIT_INVENTORY",
+  "generated_at_utc": "2026-11-15T20:13:59.771685+00:00",
+  "dataset_title": "F_Bench: A Post-2023 Time-Split Protein-Ligand Docking Benchmark (1,512 Complexes, 976 MMseqs2 Clusters, Prepared Inputs and Evaluation Manifests)",
+  "dataset_version": "1.0.0-bfhc01",
+  "license": "CC-BY-4.0",
+  "zenodo_upload_archives": [
+    {
+      "filename": "fbench-v1.0.0-bfhc01-manifests-curation-and-reconstruction.zip",
+      "local_staging_relative_path": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/fbench_dataset/fbench-v1.0.0-bfhc01-manifests-curation-and-reconstruction.zip",
+      "sha256": "0fc4194c1382cb64d59d35224f1361fcb39e027064e9cdcb21d5ba820ef9e273",
+      "compressed_bytes": 2704742,
+      "compressed_mb": 2.58,
+      "uncompressed_bytes": 27303412,
+      "member_count": 45,
+      "role": "Frozen F_Bench manifests, F0/F1/F2 curation protocol freezes, selector script, 116 prep-gate failure accounting, multiplicity/denominator tables, P4 stereochemical audit CSVs, and RCSB PDB reconstruction scripts."
+    },
+    {
+      "filename": "fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz",
+      "local_staging_relative_path": "KITE3_RELEASE_CANDIDATE_20261115/zenodo_uploads/fbench_dataset/fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz",
+      "sha256": "fc587bbda74ccd06b88ec2cae1972cb4a2523ad582557434665d09b872b630b9",
+      "compressed_bytes": 119141710,
+      "compressed_mb": 113.62,
+      "uncompressed_complex_files_bytes": 548958764,
+      "uncompressed_complex_files_mb": 523.53,
+      "runnable_complexes_bundled": 1396,
+      "verified_complex_files_count": 5584,
+      "total_archive_members": 5587,
+      "role": "Complete prepared complex input files (<PDB_ID>/{receptor.pdb,query.sdf,box.json,kristal_ligand.sdf}) for all 1,396 runnable F_Bench complexes, verified 100% against BFHC01_FROZEN_PANEL_MANIFEST.json."
+    }
+  ],
+  "read_only_disk_inventory": {
+    "BENCH_F_KOMPLEKSLER_root": {
+      "relative_path": "KITE/BENCH_F_KOMPLEKSLER",
+      "exists": true,
+      "file_count": 122831,
+      "total_bytes": 6124796668,
+      "total_mb": 5841.06
+    },
+    "BENCH_F_00_HAM_GIRDILER": {
+      "relative_path": "KITE/BENCH_F_KOMPLEKSLER/00_HAM_GIRDILER",
+      "exists": true,
+      "file_count": 14331,
+      "total_bytes": 2306162985,
+      "total_mb": 2199.33
+    },
+    "BENCH_F_01_DOCKED_LIGANDLAR": {
+      "relative_path": "KITE/BENCH_F_KOMPLEKSLER/01_DOCKED_LIGANDLAR",
+      "exists": true,
+      "file_count": 16630,
+      "total_bytes": 66275303,
+      "total_mb": 63.21
+    },
+    "BENCH_F_02_KOMPLEKSLER": {
+      "relative_path": "KITE/BENCH_F_KOMPLEKSLER/02_KOMPLEKSLER",
+      "exists": true,
+      "file_count": 16630,
+      "total_bytes": 1309106699,
+      "total_mb": 1248.46
+    },
+    "BENCH_F_03_SONUCLAR": {
+      "relative_path": "KITE/BENCH_F_KOMPLEKSLER/03_SONUCLAR",
+      "exists": true,
+      "file_count": 24,
+      "total_bytes": 10198341,
+      "total_mb": 9.73
+    },
+    "BENCH_F_04_ANALIZ": {
+      "relative_path": "KITE/BENCH_F_KOMPLEKSLER/04_ANALIZ",
+      "exists": true,
+      "file_count": 148,
+      "total_bytes": 48588560,
+      "total_mb": 46.34
+    },
+    "BENCH_F_05_HAM_CIKTILAR": {
+      "relative_path": "KITE/BENCH_F_KOMPLEKSLER/05_HAM_CIKTILAR",
+      "exists": true,
+      "file_count": 75060,
+      "total_bytes": 2384431091,
+      "total_mb": 2273.97
+    },
+    "KITE_data_bench_f_root": {
+      "relative_path": "KITE/data/bench_f",
+      "exists": true,
+      "file_count": 15526,
+      "total_bytes": 3881302199,
+      "total_mb": 3701.5
+    },
+    "KITE_data_bench_f_raw_mmcif_and_ccd": {
+      "relative_path": "KITE/data/bench_f/raw",
+      "exists": true,
+      "file_count": 15520,
+      "total_bytes": 3868866722,
+      "total_mb": 3689.64
+    },
+    "KITE_artifacts_F0_select_20261010T093951Z": {
+      "relative_path": "KITE/artifacts/20261010T093951Z_bench_f_select",
+      "exists": true,
+      "file_count": 24342,
+      "total_bytes": 317694487,
+      "total_mb": 302.98
+    },
+    "KITE_artifacts_F1_20261010T152726Z": {
+      "relative_path": "KITE/artifacts/20261010T152726Z_bench_f1",
+      "exists": true,
+      "file_count": 6994,
+      "total_bytes": 475975154,
+      "total_mb": 453.93
+    },
+    "KITE_artifacts_F2_prep_20261010T190500Z": {
+      "relative_path": "KITE/artifacts/20261010T190500Z_bench_f2_prep",
+      "exists": true,
+      "file_count": 4655,
+      "total_bytes": 1205263698,
+      "total_mb": 1149.43
+    },
+    "KITE_artifacts_F2_gnina_boltz_20261010T231659Z": {
+      "relative_path": "KITE/artifacts/20261010T231659Z_bench_f2_gnina_boltz",
+      "exists": true,
+      "file_count": 2458,
+      "total_bytes": 385088840,
+      "total_mb": 367.25
+    },
+    "V9_02_p4_scope_audit": {
+      "relative_path": "KITE3_BFHC01_V9_PAPER_ORCHESTRA_20261115/08_k01_k08_scientific_revision_20261115/02_p4_scope_audit",
+      "exists": true,
+      "file_count": 6,
+      "total_bytes": 3221597,
+      "total_mb": 3.07
+    },
+    "V9_03_reproducibility_capsule": {
+      "relative_path": "KITE3_BFHC01_V9_PAPER_ORCHESTRA_20261115/08_k01_k08_scientific_revision_20261115/03_reproducibility_capsule",
+      "exists": true,
+      "file_count": 198,
+      "total_bytes": 52726415,
+      "total_mb": 50.28
+    }
+  },
+  "bundled_vs_not_bundled_disclosure": {
+    "bundled_in_zenodo_fbench_dataset_deposit": [
+      "All 1,512-complex frozen panel manifests, 1,515-row F0 selection ledger (selected.jsonl), F0/F1/F2 protocol freezes, and selector_final_frozen.py",
+      "All 1,396 runnable prepared complex input sets (receptor.pdb, query.sdf, box.json, kristal_ligand.sdf; 5,584 files totaling 548,958,764 bytes uncompressed) in fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz",
+      "Complete 116 non-runnable complex failure categorization (FAILURE_116_AND_METHOD_STATUS_ACCOUNTING_V6.json and f2_failure_details_scope_v2.json)",
+      "Independent dataset unit & denominator accounting (INDEPENDENT_DATASET_UNITS_AND_DENOMINATORS.json) and MMseqs2 cluster reconciliation (CLUSTER_977_VS_956_RECONCILIATION_V6.json)",
+      "Complete K06/P4 stereochemical audit CSVs (P4_BOLTZ691_TASK_AUDIT.csv and P4_BOLTZ691_UNIQUE_LIGAND_AUDIT.csv)",
+      "Deterministic reconstruction and evaluation scripts (f1.py, f2_prep.py, f3_record24.py, bfhc01_rmsd_core.py)"
+    ],
+    "not_bundled_and_why": [
+      {
+        "artifact": "KITE/data/bench_f/raw (15,520 files, 3,868,866,722 bytes / 3.69 GB)",
+        "reason": "Supplied and SHA-256 verified in the companion Complete Manuscript Reproducibility Bundle under Layer 1 (upstream_raw_public_downloads) in MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-upstream-rcsb-raw-downloads.tar.gz (3,793,776,930 B, SHA-256 8131fc5c82a0847e0dfb7c54847cd5a1e68ea8645447db91064bf6dfc8cc444c; 15,913 total files / 3,942,233,612 B uncompressed including all 15,520 raw .cif.gz files in data/bench_f/raw/* verified 15,520/15,520 against data/bench_f/files.jsonl with 0 mismatches, 6 selection manifests in data/bench_f/ where manifest.jsonl, selected.jsonl, and selected_ids.txt each contain 1,515 historical upstream selector rows/IDs prior to the frozen BFHC-01 1,512-complex panel in BFHC01_FROZEN_PANEL_MANIFEST_PORTABLE.json, and External-60 raw RCSB/CCD files) rather than duplicating the 3.79 GB upstream snapshot inside the F_Bench prepared-inputs dataset record."
+      },
+      {
+        "artifact": "KITE/BENCH_F_KOMPLEKSLER/05_HAM_CIKTILAR (75,060 files, 2,384,431,091 bytes / 2.27 GB) and 02_KOMPLEKSLER (16,630 files, 1,309,106,699 bytes / 1.25 GB)",
+        "reason": "All 75,060 files in 05_HAM_CIKTILAR (Boltz-2 .cif + confidence JSONs, GNINA multi-pose out.sdf + gnina.log, AutoDock Vina poses.pdbqt + vina.log, and historical KITE2 pool outputs) are supplied and SHA-256 verified in the companion Complete Manuscript Reproducibility Bundle in MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-comparator-raw-outputs-05-ham-ciktilar.tar.gz (659,007,173 B, SHA-256 428464410103f33687101e94a8ec907cbdf7411dc9031cdca097142ec46915bf) alongside all 16,630 selected docked ligand SDFs in MANUSCRIPT_REPRODUCIBILITY/fbench-v1.0.0-bfhc01-docked-ligands-and-sonuclar-3seed.tar.gz (55,213,341 B, SHA-256 b74d6b74a6e5b8b4d7d5e1e7471a54ba4f9fc14ce524804f6e073f0f5b98279d); 02_KOMPLEKSLER consists of derived visualization concatenations of receptor.pdb + docked ligand."
+      },
+      {
+        "artifact": "KITE/BENCH_F_KOMPLEKSLER/00_HAM_GIRDILER non-docking intermediates (protein_kristal.pdb, receptor.pdbqt, query.pdbqt, boltz_girdi.yaml, prep.json; 1,757,204,221 bytes outside the 548,958,764-byte prepared 4-file docking inputs)",
+        "reason": "Intermediate unstandardized crystal protein extractions and AutoDock4/Vina PDBQT conversion intermediates; the canonical 4-file prepared docking/evaluation inputs (receptor.pdb, query.sdf, box.json, kristal_ligand.sdf) for all 1,396 runnable complexes ARE bundled in full inside fbench-v1.0.0-bfhc01-prepared-inputs-1396.tar.gz."
+      },
+      {
+        "artifact": "Boltz-2 historical precomputed MSA archive kite_benchf_msas.tar.gz (1,635,360,166 B, SHA-256 fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523, 2,503 members across 1,251 unique sequences, MSA_MANIFEST_SHA256.json 3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2)",
+        "reason": "Original frozen MSA archive supplied and SHA-256 verified in MANUSCRIPT_REPRODUCIBILITY/kite_benchf_msas.tar.gz (1,635,360,166 B, SHA-256 fcbe8e37a0c8b0cff78d6b86a92f68cc57a50a23cd8083e7916f41900afda523, 2,503 members across 1,251 unique sequences, MSA_MANIFEST_SHA256.json 3454f65fed14abe3c381c96f8e357f557ced58a6faaea277edc4a51d19d1f5a2) alongside boltz_colab_package.tar.gz (1,057,582 B, SHA-256 9ce684d4a2f04dcfcb9b77b3be9e9321773425bdd060ccaf37b5182621d02763) and all archived Boltz-2 predicted 3D structures (.cif and .sdf) in the companion Complete Manuscript Reproducibility deposit rather than duplicating the 1.64 GB archive inside the F_Bench prepared-inputs dataset record. External Boltz-2 v2.2.1 package/CUDA GPU runtime and external checkpoint weights (boltz2_conf.ckpt, etc.) remain pinned downloadable prerequisites (not bundled inside git/software archives), and full Boltz-2 fresh GPU inference was not re-executed during release packaging (supplied_and_hash_verified for inputs/MSAs vs tested for archived-prediction evaluation vs not_independently_rerun for fresh full-panel GPU inference)."
+      }
+    ]
+  }
+}

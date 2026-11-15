@@ -1,0 +1,19 @@
+# Build & runtime outputs
+**/target/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Local binary staging & scratch outputs (release archives live outside repo)
+bin/
+binary_payload/*.exe
+binary_payload/windows-x86_64/
+binary_payload/linux-x86_64/
+runs/
+tmp/
+*.log
+.DS_Store
+Thumbs.db

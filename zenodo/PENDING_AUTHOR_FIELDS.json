@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_V1_1_0_BFHC01_PENDING_AUTHOR_FIELDS",
+  "release_version": "1.1.0-bfhc01",
+  "policy": "STRICT_ZERO_INVENTION_AND_ZERO_INVALID_PLACEHOLDERS",
+  "policy_explanation": "To keep CITATION.cff, .zenodo.json, and the local Zenodo deposit drafts 100% schema-valid today without fabricating institutional metadata or embedding invalid bracketed placeholder strings inside live metadata schemas, only confirmed author metadata (sole author Zekeriya Düzgün, repository https://github.com/zduzgun/KITE3, software version 1.1.0-bfhc01 under Apache-2.0, and F_Bench dataset version 1.0.0-bfhc01 under CC-BY-4.0) is populated in CITATION.cff and .zenodo.json. All optional or post-minting fields awaiting explicit author confirmation or remote DOI reservation are tracked exclusively in this governance ledger.",
+  "confirmed_fields_populated_now": {
+    "author_given_names": "Zekeriya",
+    "author_family_names": "Düzgün",
+    "zenodo_creator_name": "Düzgün, Zekeriya",
+    "github_repository_url": "https://github.com/zduzgun/KITE3",
+    "github_repository_current_state": "Separate dedicated repository for KITE3 (distinct from zduzgun/kite2 and zduzgun/kite-judge); held private/unpublished pending author review.",
+    "software_version": "1.1.0-bfhc01",
+    "software_license": "Apache-2.0",
+    "fbench_dataset_version": "1.0.0-bfhc01",
+    "fbench_dataset_license": "CC-BY-4.0"
+  },
+  "pending_author_fields": {
+    "affiliation": {
+      "status": "PENDING_AUTHOR_CONFIRMATION",
+      "currently_omitted_from": [
+        "CITATION.cff (authors[0].affiliation)",
+        ".zenodo.json (creators[0].affiliation)",
+        "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json (metadata.creators[0].affiliation)",
+        "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json (metadata.creators[0].affiliation)"
+      ],
+      "action_required": "Insert the author's official university/institution and department string when ready for camera-ready submission and public Zenodo deposition."
+    },
+    "orcid": {
+      "status": "PENDING_AUTHOR_CONFIRMATION",
+      "currently_omitted_from": [
+        "CITATION.cff (authors[0].orcid)",
+        ".zenodo.json (creators[0].orcid)",
+        "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json (metadata.creators[0].orcid)",
+        "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json (metadata.creators[0].orcid)"
+      ],
+      "action_required": "Insert the confirmed 16-digit ORCID identifier (as an https://orcid.org/<orcid-id> URI in CITATION.cff and as a 4x4 hyphenated ORCID string in Zenodo JSON)."
+    },
+    "funding": {
+      "status": "PENDING_AUTHOR_CONFIRMATION",
+      "currently_omitted_from": [
+        ".zenodo.json (grants)",
+        "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json (metadata.grants)",
+        "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json (metadata.grants)",
+        "Manuscript Declarations section"
+      ],
+      "action_required": "Confirm grant/funder numbers or explicitly declare that the research received no external funding."
+    },
+    "competing_interests": {
+      "status": "PENDING_AUTHOR_CONFIRMATION",
+      "currently_omitted_from": [
+        "Manuscript Declarations section"
+      ],
+      "action_required": "Confirm the Conflict of Interest (COI) / competing interests declaration prior to journal submission."
+    },
+    "manuscript_doi": {
+      "status": "PENDING_EXTERNAL_PUBLICATION",
+      "currently_omitted_from": [
+        "CITATION.cff (preferred-citation / identifiers)",
+        ".zenodo.json (related_identifiers)",
+        "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json (metadata.related_identifiers)",
+        "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json (metadata.related_identifiers)"
+      ],
+      "action_required": "Once preprinted or published, add the article/preprint DOI as an isSupplementTo related identifier in both Zenodo records and as preferred-citation in CITATION.cff."
+    },
+    "zenodo_software_doi": {
+      "status": "PENDING_REMOTE_DOI_RESERVATION",
+      "remote_draft_created": false,
+      "currently_omitted_from": [
+        "CITATION.cff (doi / identifiers)",
+        "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json (metadata.prereserve_doi)",
+        "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json (metadata.related_identifiers)"
+      ],
+      "action_required": "Reserve a DOI in the Zenodo software draft deposit (10.5281/zenodo.<id>) and cross-link it in CITATION.cff and the F_Bench dataset deposit."
+    },
+    "zenodo_fbench_dataset_doi": {
+      "status": "PENDING_REMOTE_DOI_RESERVATION",
+      "remote_draft_created": false,
+      "currently_omitted_from": [
+        "CITATION.cff (identifiers)",
+        "zenodo/ZENODO_SOFTWARE_DEPOSIT_DRAFT.json (metadata.related_identifiers)",
+        "zenodo/ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json (metadata.prereserve_doi)"
+      ],
+      "action_required": "Reserve a DOI in the Zenodo F_Bench dataset draft deposit (10.5281/zenodo.<id>) and cross-link it in the KITE3 software deposit."
+    },
+    "publication_date": {
+      "status": "PENDING_PUBLIC_RELEASE_TIMESTAMP",
+      "currently_omitted_from": [
+        "CITATION.cff (date-released)",
+        ".zenodo.json (publication_date)"
+      ],
+      "action_required": "Set date-released (YYYY-MM-DD) in CITATION.cff and publication_date in Zenodo metadata on the exact day the public release and Zenodo deposits are published."
+    },
+    "github_visibility_flip": {
+      "status": "HELD_PRIVATE_PENDING_AUTHOR_APPROVAL",
+      "repository_url": "https://github.com/zduzgun/KITE3",
+      "action_required": "Create/push https://github.com/zduzgun/KITE3 (never repurpose zduzgun/kite2 or zduzgun/kite-judge), attach the release archives (kite3-v1.1.0-bfhc01-windows-x86_64.zip, kite3-v1.1.0-bfhc01-linux-x86_64.tar.gz, kite3-v1.1.0-bfhc01-source.zip) to tag v1.1.0-bfhc01, and flip visibility to public only when approved by the author."
+    }
+  }
+}

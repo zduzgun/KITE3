@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "KITE3: Budgeted Conformational Search and Pre-NMS Pose Selection for Protein-Ligand Docking"
+message: "If you use KITE3 in your research, please cite this software using the metadata in this file."
+type: software
+version: "1.1.0-bfhc01"
+license: Apache-2.0
+repository-code: "https://github.com/zduzgun/KITE3"
+abstract: "KITE3 (v1.1.0-bfhc01) is a dual-track torsion-manifold molecular docking engine written in Rust, supporting native ADADELTA (C1) and budget-matched L-BFGS (A) grid search arms, the frozen native S_R8 pose selector, and two-stage pre-NMS union pool rescoring with external frozen GNINA 1.3.3 (--score_only default_ensemble) followed by symmetry-aware greedy non-maximum suppression (C1+CNN and A+CNN)."
+authors:
+  - family-names: "Düzgün"
+    given-names: "Zekeriya"
+keywords:
+  - "molecular docking"
+  - "protein-ligand docking"
+  - "torsion manifold optimization"
+  - "pose selection"
+  - "GNINA CNN rescoring"
+  - "PoseBusters"
+  - "Rust"

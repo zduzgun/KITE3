@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "1A30",
+  "pdb_id": "1A30",
+  "rcsb_pdb_url": "https://www.rcsb.org/structure/1A30",
+  "primary_structure_citation": "Louis, J. M., Dyda, F., Nashed, N. T., Kimmel, A. R., & Davies, D. R. (1998). Hydrophilic peptides derived from the transframe region of Gag-Pol inhibit the HIV-1 protease. Biochemistry, 37(8), 2105-2110. DOI: 10.1021/bi972059x",
+  "existing_dev_role": "CASF271_SEEN_DEV",
+  "in_fbench": false,
+  "in_fbench_1512": false,
+  "fbench_cases_checked": 1512,
+  "fbench_manifest_sha256": "865804073fbcd85832453847bec5247203398547aa2c723ef36e88dec99f206c",
+  "dev_manifest_sha256": "ff3ce89159f1184d1ff53afa8d0549387d9b6b6937fe461b96d2c1fc62aafe9c",
+  "default_validation_seed": 20261201,
+  "bundled_runtime_inputs": [
+    {
+      "file": "receptor.pdb",
+      "sha256": "a0fdd8ebb0112d71be2c645f49d568f67a1ae953fc4047a5d9aad26846853f2a",
+      "bytes": 122800,
+      "runtime_input": true,
+      "description": "Prepared HIV-1 protease receptor structure derived from RCSB PDB 1A30."
+    },
+    {
+      "file": "query.sdf",
+      "sha256": "1200cde08a75bc2a3872f28d70612fedc67faa39f009e7b9e99bf752715f9187",
+      "bytes": 2275,
+      "runtime_input": true,
+      "description": "Prepared 3D ligand query conformer (zero crystal pose coordinate leakage)."
+    },
+    {
+      "file": "box.json",
+      "sha256": "a871dbb0176bf094cec9e256e494beab852eee1f1da69cd238d922c27c2fa750",
+      "bytes": 298,
+      "runtime_input": true,
+      "description": "Cubic binding-pocket search box specification (center and side lengths in Angstroms)."
+    }
+  ],
+  "excluded_files": [
+    {
+      "file": "kristal_ligand.sdf",
+      "sha256": "1904986d95e8af181febe08fd31b8245e4baf9edb5746cae9cf75d4a24f64ccd",
+      "bytes": 2275,
+      "bundled": false,
+      "runtime_input": false,
+      "reason": "Crystal reference ligand coordinates are strictly excluded from runtime fixtures and are never passed to search, CNN rescoring, or NMS selection."
+    }
+  ],
+  "provenance_and_redistribution_note": "This single-complex technical smoke-test fixture is derived from public-domain RCSB PDB entry 1A30 (HIV-1 protease complex) using the KITE3 seen-DEV receptor/ligand preparation pipeline. It is provided solely as a self-contained CLI verification example (CASF271_SEEN_DEV, in_fbench=false, no selection on docking accuracy) and does not redistribute or imply permission to redistribute the commercial CASF-2016 benchmark suite."
+}

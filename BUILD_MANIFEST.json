@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "KITE3_BUILD_MANIFEST",
+  "software_name": "KITE3",
+  "release_version": "1.1.0-bfhc01",
+  "generated_at_utc": "2026-11-15T22:19:33.133812+00:00",
+  "author": "Zekeriya Düzgün",
+  "license": "Apache-2.0",
+  "supported_modes": {
+    "C1": {
+      "stage1_crate": "engines/c1_windows_port",
+      "windows_binary": "bin/windows-x86_64/kite3_c1.exe",
+      "linux_binary": "bin/linux-x86_64/kite3_c1",
+      "stage2_cnn_required": false,
+      "preset": "presets/c1.json",
+      "description": "Strategy-B dual-track ADADELTA fast-grid local search + full pairwise refinement + frozen S_R8 native pose selector + 2-stage symmetry-aware NMS (0.25 / 1.50 A)."
+    },
+    "A": {
+      "stage1_crate": "engines/arm_a_windows_port",
+      "windows_binary": "bin/windows-x86_64/kite3_arm_a.exe",
+      "linux_binary": "bin/linux-x86_64/kite3_arm_a",
+      "stage2_cnn_required": false,
+      "preset": "presets/a.json",
+      "description": "Evaluation-capped short-memory in-grid L-BFGS (m_hist=5, [52,27] budget, 4-trial Armijo backtracking) + full pairwise refinement + frozen S_R8 native pose selector + 2-stage symmetry-aware NMS."
+    },
+    "C1+CNN": {
+      "stage1_crate": "engines/c1_windows_port",
+      "stage2_helper_crate": "engines/bfhc01_rust_nms_helper",
+      "windows_stage1_binary": "bin/windows-x86_64/kite3_c1.exe",
+      "linux_stage1_binary": "bin/linux-x86_64/kite3_c1",
+      "stage2_nms_helper_binary": "bin/linux-x86_64/bfhc01_rust_nms_helper",
+      "external_stage2_scorer": "GNINA v1.3.3 (gnina.cuda12.8.static, --score_only)",
+      "stage2_cnn_required": true,
+      "preset": "presets/c1_cnn.json",
+      "description": "Stage-1 C1 pre-NMS candidate pool rescored coordinate-preservingly by frozen external GNINA v1.3.3 (--score_only), B1==Native parity-checked and B3-selected via bfhc01_rust_nms_helper."
+    },
+    "A+CNN": {
+      "stage1_crate": "engines/arm_a_windows_port",
+      "stage2_helper_crate": "engines/bfhc01_rust_nms_helper",
+      "windows_stage1_binary": "bin/windows-x86_64/kite3_arm_a.exe",
+      "linux_stage1_binary": "bin/linux-x86_64/kite3_arm_a",
+      "stage2_nms_helper_binary": "bin/linux-x86_64/bfhc01_rust_nms_helper",
+      "external_stage2_scorer": "GNINA v1.3.3 (gnina.cuda12.8.static, --score_only)",
+      "stage2_cnn_required": true,
+      "preset": "presets/a_cnn.json",
+      "description": "Stage-1 Arm A pre-NMS candidate pool rescored coordinate-preservingly by frozen external GNINA v1.3.3 (--score_only), B1==Native parity-checked and B3-selected via bfhc01_rust_nms_helper."
+    }
+  },
+  "compiler_and_toolchain": {
+    "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13), LLVM 23.1.1",
+    "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "windows_pe_build_command": "cargo build --release --locked --target x86_64-pc-windows-gnu",
+    "windows_pe_linker": "zig cc -target x86_64-windows-gnu (clang/LLD 20.1.2 zig-bootstrap 7ef74e656cf8ddbd6bf891a8475892aa1afa6891)",
+    "linux_elf_build_command": "cargo build --release --locked",
+    "linux_elf_comment_section": [
+      "rustc version 1.99.1 (58cf8f9c3 2026-10-13)",
+      "clang version 20.1.2 (https://github.com/ziglang/zig-bootstrap 7ef74e656cf8ddbd6bf891a8475892aa1afa6891)",
+      "Linker: LLD 20.1.2 (https://github.com/ziglang/zig-bootstrap 7ef74e656cf8ddbd6bf891a8475892aa1afa6891)"
+    ]
+  },
+  "portability_and_isa_boundaries": {
+    "static_disassembly_summary": "Programmatic GNU objdump -d inspection of all 5 frozen binaries confirms that all floating-point docking/scoring arithmetic uses SSE2 (%xmm registers, plus 430-438 SSE3 instructions in the Windows GNU builds) with zero floating-point AVX, FMA, or AVX-512 instructions (fma_instructions = 0, avx512_instructions = 0). However, 347 (Windows PE) and 283 (Linux ELF) VEX-encoded integer SIMD instructions (vpbroadcastb, vpcmpeqb, vpmovmskb, vpaddq, vzeroupper, etc., with 154 / 123 %ymm register operations from byte/string search routines such as memchr/std) and 1 SSE4 instruction (Windows PE) are present in .text.",
+    "cpu_isa_recommendation": "Because VEX/AVX2 integer instructions are present in .text (even where guarded by runtime CPUID dispatch in memchr) and clean-machine execution on pre-AVX2 CPUs was not empirically tested, an x86-64-v3 (AVX2-capable, Intel Haswell 2013+ / AMD Excavator 2015+) processor is recommended for the prebuilt binaries. Users on older x86-64 CPUs should recompile from engines/ via build_scripts/.",
+    "linux_glibc_floor": "All 3 Linux ELF64 binaries (kite3_c1, kite3_arm_a, bfhc01_rust_nms_helper) dynamically link libc.so.6 and libm.so.6 (/lib64/ld-linux-x86-64.so.2) and reference symbol versions up to GLIBC_2.34. They require a Linux distribution (or WSL2 distro) with glibc >= 2.34 (e.g., Ubuntu 22.04+, Debian 12+, RHEL/AlmaLinux/Rocky 9+, Fedora 35+). Users on older Linux distributions (e.g., Ubuntu 20.04, RHEL 8) must recompile from engines/ using build_scripts/build_linux_x86_64.sh.",
+    "windows_runtime_dependencies": "Both Windows PE32+ binaries (kite3_c1.exe, kite3_arm_a.exe) import only standard Windows 10/11 system and Universal CRT DLLs (KERNEL32.dll, ntdll.dll, bcryptprimitives.dll, api-ms-win-core-synch-l1-2-0.dll, api-ms-win-crt-*.dll) with zero external third-party DLL dependencies. Windows C1+CNN and A+CNN modes require WSL2 with glibc >= 2.34 and external Linux GNINA v1.3.3."
+  },
+  "honest_source_to_binary_attestation": {
+    "what_is_verified_on_cold_disk": [
+      "All 19 source/config files in c1_windows_port and all 19 source/config files in arm_a_windows_port exist on cold disk and match SOURCE_SNAPSHOT_MANIFEST.json and BUILD_PROVENANCE.json 100% (38/38 source file SHA-256 matches).",
+      "Zero source lines changed between Linux origin crates (02_c1_late_union/kite3_native_c1 and 20_vg02.../kite3_arm_a) and the Windows ports (C1_PORT_DIFF.patch = 0 bytes, ARM_A_PORT_DIFF.patch = 0 bytes).",
+      "The 4 compiled Windows PE binary paths (target/x86_64-pc-windows-gnu/release/kite3.exe and bin/kite3_{c1,arm_a}.exe) exist on cold disk and match BUILD_PROVENANCE.json 100% (f18b63cb... and b7707554...).",
+      "Static symbol/section/import inspection (CODEX_BFHC01_WINDOWS_BUILD_STATIC_AUDIT.json) confirms PE32+ x86-64 MinGW/GNU runtime imports and embedded source strings matching the crates."
+    ],
+    "what_was_not_captured_and_limitations": [
+      "No git commit hash or signed git tag was recorded at original build time (the workspace directories were not initialized as git repositories when stage0_setup_and_build_pe.py ran).",
+      "No deterministic/hermetic reproducible-build container stripping compiler build-path/timestamp metadata was used at build time, and no live compiler rebuild was executed during this read-only V9 revision.",
+      "Therefore, source-to-binary correspondence rests on the build-time ledger (stage0_setup_and_build_pe.py -> SOURCE_SNAPSHOT_MANIFEST.json + BUILD_PROVENANCE.json) and static PE audit rather than cryptographic reproducible-build bit-equivalence.",
+      "Secondary summary metadata errata disclosed: BFHC01_WINDOWS_NATIVE_DELIVERY_PROVENANCE_SUMMARY.json misstated rustc 1.93.0 (actual BUILD_PROVENANCE.json: rustc 1.99.1 (58cf8f9c3 2026-10-13), LLVM 23.1.1), and V6 ENVIRONMENT_LOCK.json misstated x86_64-pc-windows-msvc / 1,353,728 B for kite3_arm_a.exe (actual PE target: x86_64-pc-windows-gnu via zig cc, 3,422,208 B, SHA256 b7707554...)."
+    ]
+  },
+  "frozen_engine_binaries": {
+    "bin/windows-x86_64/kite3_c1.exe": {
+      "sha256": "f18b63cbc71895ede5c3e7f93dbbb308460f12de7b9114a8f29f0d0f0e14811e",
+      "bytes": 3382784
+    },
+    "bin/windows-x86_64/kite3_arm_a.exe": {
+      "sha256": "b7707554b80047e771da255f915a7e539ad5ee557ebb597361d06e9e6c2d4c7f",
+      "bytes": 3422208
+    },
+    "bin/linux-x86_64/kite3_c1": {
+      "sha256": "69c4f484bf52b961a0209d80feb7cd8c0bf90b5bb569e7c3eadeb7912b6e47eb",
+      "bytes": 3467288
+    },
+    "bin/linux-x86_64/kite3_arm_a": {
+      "sha256": "316aa8ee3c7ab8ee9d5b6c51e5fc9b90e481d8e6724a1c7836d91dc6af330694",
+      "bytes": 3506480
+    },
+    "bin/linux-x86_64/bfhc01_rust_nms_helper": {
+      "sha256": "5967b12f549e9c41b126a737937cf1b37cff95fa38303d706712ecfe507b9a16",
+      "bytes": 1412592
+    }
+  },
+  "frozen_calibrated_weights": {
+    "weights/src/calibrated_weights.json": {
+      "sha256": "5c4df40f36528ada67d18efbd5a5d89c12bb1fdf5842f260ef96d2a136a7666c",
+      "bytes": 2608
+    },
+    "weights/src/track2/calibrated_weights.json": {
+      "sha256": "ebc7e71a317bbc7359c4a562d6576fc21e8a9389101ddea420e97b5e2e92b69b",
+      "bytes": 2783
+    },
+    "weights/WEIGHTS_MANIFEST.json": {
+      "sha256": "a019aa5cc3208bf42f46e6d1f3ebdac4afcb34cf9795ef41711d678e213ca89c",
+      "bytes": 1239
+    }
+  },
+  "build_scripts": {
+    "build_scripts/build_linux_x86_64.sh": {
+      "sha256": "372c9046c704d8b929796e944dd708e0ec31e278e34f116d67661cfc9b7085b8",
+      "bytes": 1685
+    },
+    "build_scripts/BUILD_PROVENANCE_SUMMARY.json": {
+      "sha256": "c94892f6a4a29c89e02a72bf939db49eb9a4c9aa3bc29ad168cd6ccccbeef04f",
+      "bytes": 10426
+    },
+    "build_scripts/build_windows_x86_64_gnu.sh": {
+      "sha256": "e271bde1ca18b35d342d039fb7f1c31fafb5bb5db3f18b04b6c67fd620294cd5",
+      "bytes": 1564
+    },
+    "build_scripts/build_windows_x86_64_msvc.ps1": {
+      "sha256": "4a9fefb26d4e24c23419c65a3c2ecee13fb14250f5f202b1476e8fddebc2ee7d",
+      "bytes": 2335
+    },
+    "build_scripts/C1_VS_ARM_A_SOURCE_DIFF.patch": {
+      "sha256": "ef4ba384ea3207fa1ec42500b7ca0d9fbced74b7d1295ed4c5dda8b37b6b7391",
+      "bytes": 26330
+    },
+    "build_scripts/README.md": {
+      "sha256": "d63a69c8255590f94fa505899d5575269dbdfce8f7159489b46ebcfb6fa9b65e",
+      "bytes": 2248
+    }
+  },
+  "portable_launcher_and_presets": {
+    "kite3": {
+      "sha256": "56eebc14269748cba01c15bde6e322c453a0099a682affb6aaa4cd2cf56c7bf7",
+      "bytes": 345
+    },
+    "kite3.cmd": {
+      "sha256": "0de60caa76575ee4283aae4eb917866295b8d7cb75fe31f76cd5b8196a0d5460",
+      "bytes": 426
+    },
+    "kite3.ps1": {
+      "sha256": "526167c4a5e94c4c35df9628c9ccefaa8ab4be41b9c465d638a12b5c208b1fb0",
+      "bytes": 428
+    },
+    "pyproject.toml": {
+      "sha256": "f21960e30ad5cf2a8586c06bde8bbd4b14bed5f3fa3cb7874e0ce89c89824bd9",
+      "bytes": 460
+    },
+    "launcher/__init__.py": {
+      "sha256": "642b20c384c9e59451eeb397b968d3188c4f0e05443b974c7e16e2d6f6a6f33c",
+      "bytes": 151
+    },
+    "launcher/constants.py": {
+      "sha256": "a9d8c78724f2cd54d963b28a1f0c2832a13e31cba019ca3271797540201e235e",
+      "bytes": 4336
+    },
+    "launcher/paths_and_wsl.py": {
+      "sha256": "68c67876f1ac39ba5bd42c0d1b27275556cfef0137d0f4cbc434be5cc04296d8",
+      "bytes": 18995
+    },
+    "launcher/gnina_stage2.py": {
+      "sha256": "3c87e0d74c656521d94d5943c974518b992ee93c5ff3eb9256cb9dea293df294",
+      "bytes": 30714
+    },
+    "launcher/kite3_cli.py": {
+      "sha256": "00ff1deb543a6acb00d62ff45609978fdffc068d8d7c8b09aceffff872223c52",
+      "bytes": 62110
+    },
+    "presets/c1.json": {
+      "sha256": "fd15a948606f790318a8b891103d625f223901f9c47206c754bed7f3c33b276d",
+      "bytes": 697
+    },
+    "presets/a.json": {
+      "sha256": "6dcae63b5d4de78039a7dca34ffb59c14cee99369fc40100931cd95fea8815f1",
+      "bytes": 667
+    },
+    "presets/c1_cnn.json": {
+      "sha256": "81dfcc410ad2bbdf278564201eca8da4fdf273aea4490fee9993f1674a8a5285",
+      "bytes": 1490
+    },
+    "presets/a_cnn.json": {
+      "sha256": "7e4a96d62adc3042c3dec402292bf49075108ae53b7862474e673475a2f9d368",
+      "bytes": 1489
+    },
+    "scripts/install_or_verify_gnina_v133.py": {
+      "sha256": "138cdbd9beaddf99518cf94f7c559830168624b68f8d0313b7f29b8f492f1857",
+      "bytes": 5023
+    },
+    "scripts/test_launcher_unit.py": {
+      "sha256": "c8e527fe172be44492f7d4fb6b630bb52a4238928b0ff2da6c2e91713b8d65c7",
+      "bytes": 50243
+    }
+  },
+  "smoke_fixture_1a30": {
+    "pdb_id": "1A30",
+    "cohort": "CASF-2016 seen-DEV (jobs_813[0], disjoint from F_Bench 1,512 and External-60)",
+    "default_release_seed": 20261201,
+    "crystal_reference_bundled": false,
+    "files": {
+      "fixtures/1a30/receptor.pdb": {
+        "sha256": "a0fdd8ebb0112d71be2c645f49d568f67a1ae953fc4047a5d9aad26846853f2a",
+        "bytes": 122800
+      },
+      "fixtures/1a30/query.sdf": {
+        "sha256": "1200cde08a75bc2a3872f28d70612fedc67faa39f009e7b9e99bf752715f9187",
+        "bytes": 2275
+      },
+      "fixtures/1a30/box.json": {
+        "sha256": "a871dbb0176bf094cec9e256e494beab852eee1f1da69cd238d922c27c2fa750",
+        "bytes": 298
+      },
+      "fixtures/1a30/FIXTURE_PROVENANCE.json": {
+        "sha256": "9bf55b26a50e42632e66c1a163651ce538dfd2f81d4f90d423994c156beb9b23",
+        "bytes": 2477
+      }
+    },
+    "minimal_commands": {
+      "doctor_windows": "kite3.cmd doctor --mode A",
+      "doctor_linux": "./kite3 doctor --mode A",
+      "c1_windows": "kite3.cmd run --mode C1 --receptor fixtures/1a30/receptor.pdb --ligand fixtures/1a30/query.sdf --box fixtures/1a30/box.json --out-dir out_1a30_c1 --seed 20261201 --threads 2",
+      "a_linux": "./kite3 run --mode A --receptor fixtures/1a30/receptor.pdb --ligand fixtures/1a30/query.sdf --box fixtures/1a30/box.json --out-dir out_1a30_a --seed 20261201 --threads 2",
+      "a_cnn_linux": "./kite3 run --mode A+CNN --receptor fixtures/1a30/receptor.pdb --ligand fixtures/1a30/query.sdf --box fixtures/1a30/box.json --out-dir out_1a30_a_cnn --seed 20261201 --gnina-bin /path/to/gnina --gnina-env-json /path/to/env.json"
+    }
+  },
+  "external_third_party_runtime_dependencies": {
+    "python": "Python >= 3.9 standard library only for portable launcher (zero pip runtime dependencies).",
+    "gnina_v1_3_3_for_cnn_modes": {
+      "required_for_modes": [
+        "C1+CNN",
+        "A+CNN"
+      ],
+      "bundled_in_release_archives": false,
+      "official_asset_name": "gnina.cuda12.8.static",
+      "official_download_url": "https://github.com/gnina/gnina/releases/download/v1.3.3/gnina.cuda12.8.static",
+      "bytes": 2056131000,
+      "sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+      "license": "Apache-2.0 OR GPL-3.0-only (upstream dual license)",
+      "runtime_shared_library_note": "Despite the .static filename, gnina.cuda12.8.static dynamically loads CUDA 12.8 / cuDNN 9 shared libraries (e.g., libcudnn.so.9) and requires Linux x86_64 (native or Windows WSL2 with glibc >= 2.34). Configure LD_LIBRARY_PATH directly or via --gnina-env-json."
+    }
+  }
+}

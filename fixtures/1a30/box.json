@@ -1,0 +1,20 @@
+{
+  "center": [
+    8.729,
+    25.619,
+    4.682
+  ],
+  "size": [
+    22.0,
+    22.0,
+    22.0
+  ],
+  "pocket_ca_center_10A": [
+    10.481,
+    25.152,
+    4.564
+  ],
+  "num_lining_ca_10A": 22,
+  "distance_origin_to_crystal_centroid_A": 27.467,
+  "distance_ca_center_to_crystal_centroid_A": 1.817
+}
