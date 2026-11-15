@@ -176,17 +176,48 @@ class TestKite3LauncherUnit(unittest.TestCase):
             self.assertEqual(resolved, (ext_cwd / rel_in).resolve())
 
     def test_04_drvfs_cache_staging_without_tmp(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_root = Path(tmp)
-            fake_cache = tmp_root / "xdg_cache_özel"
-            src_dir = tmp_root / "drvfs_mnt_d"
+        cache_parent_dir: str | None = None
+        if os.name != "nt":
+            candidate_parents: List[Path] = []
+            try:
+                candidate_parents.append(get_user_cache_root())
+            except ValueError:
+                pass
+            candidate_parents.append(Path.home() / ".cache")
+            try:
+                import pwd
+
+                candidate_parents.append(Path(pwd.getpwuid(os.getuid()).pw_dir) / ".cache")
+            except (ImportError, KeyError, AttributeError):
+                pass
+            for cand in candidate_parents:
+                norm_cand = str(cand.expanduser()).replace("\\", "/")
+                if norm_cand and not norm_cand.startswith("/tmp") and "/tmp/" not in f"{norm_cand}/":
+                    cand_resolved = cand.expanduser()
+                    norm_resolved = str(cand_resolved.resolve()).replace("\\", "/")
+                    if not norm_resolved.startswith("/tmp") and "/tmp/" not in f"{norm_resolved}/":
+                        cand_resolved.mkdir(parents=True, exist_ok=True)
+                        cache_parent_dir = str(cand_resolved)
+                        break
+            self.assertIsNotNone(
+                cache_parent_dir,
+                "Could not locate an owned non-/tmp user-cache directory on POSIX for test_04 fixture.",
+            )
+
+        with tempfile.TemporaryDirectory() as src_tmp, tempfile.TemporaryDirectory(
+            prefix="kite3_ut04_", dir=cache_parent_dir
+        ) as cache_tmp:
+            src_root = Path(src_tmp)
+            cache_tmp_root = Path(cache_tmp)
+            fake_cache = cache_tmp_root / "xdg_cache_özel"
+            src_dir = src_root / "drvfs_mnt_d"
             src_dir.mkdir(parents=True, exist_ok=True)
             fake_elf = src_dir / "bfhc01_rust_nms_helper"
             payload = b"\x7fELF_FAKE_NMS_HELPER_BINARY_PAYLOAD"
             fake_elf.write_bytes(payload)
             expected_sha = hashlib.sha256(payload).hexdigest()
 
-            env = {"XDG_CACHE_HOME": str(fake_cache), "HOME": str(tmp_root)}
+            env = {"XDG_CACHE_HOME": str(fake_cache), "HOME": str(cache_tmp_root)}
             staged_path, verified_sha = stage_binary_to_cache_dir(
                 src_path=fake_elf,
                 expected_sha256=expected_sha,
