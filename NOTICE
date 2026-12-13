@@ -2,9 +2,9 @@ KITE3 (Knowledge-Integrated Torsion Engine v1.1.0-bfhc01)
 Copyright 2026 Zekeriya Düzgün
 
 This product includes software developed by Zekeriya Düzgün (sole confirmed author).
-Licensed under the Apache License, Version 2.0 (SPDX-License-Identifier: Apache-2.0).
+Private internal development. See LICENSE. Existing grants are preserved.
 
-First-Party Components Included in This Release:
+First-party material in this private archive:
 - KITE3 Native Rust Molecular Docking Engines (`engines/c1_windows_port`, `engines/arm_a_windows_port`)
 - BFHC01 Rust Symmetry-Aware NMS & Pre-NMS Pool Helper (`engines/bfhc01_rust_nms_helper`)
 - KITE3 Frozen Calibrated Scoring Weights (`weights/src/calibrated_weights.json`, `weights/src/track2/calibrated_weights.json`)

@@ -3,13 +3,12 @@
   "document_id": "KITE3_V1_1_0_BFHC01_ZENODO_SOFTWARE_DEPOSIT_DRAFT",
   "remote_draft_created": false,
   "zenodo_token_present": false,
-  "deposit_mode_note": "This file is a validated local Zenodo REST API deposit draft (POST /api/deposit/depositions payload under the 'metadata' key, cleanly separated from the local file upload manifest). Note that root .zenodo.json uses Zenodo's flat GitHub-integration schema (without an outer 'metadata' wrapper), whereas the Zenodo REST API requires the {'metadata': {...}} wrapper provided below.",
+  "deposit_mode_note": "Inactive historical draft. No upload or publication authorized.",
   "metadata": {
     "title": "KITE3: Budgeted Conformational Search and Pre-NMS Pose Selection for Protein-Ligand Docking",
     "upload_type": "software",
     "version": "1.1.0-bfhc01",
-    "license": "Apache-2.0",
-    "access_right": "open",
+    "access_right": "closed",
     "creators": [
       {
         "name": "Düzgün, Zekeriya"
