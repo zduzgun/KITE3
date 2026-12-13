@@ -127,3 +127,7 @@ Complete instructions for reproducing every result in the KITE3 V9 manuscript ar
   - [`docs/RELEASE_GOVERNANCE_AND_PENDING_FIELDS.md`](docs/RELEASE_GOVERNANCE_AND_PENDING_FIELDS.md): Metadata synchronization (`CITATION.cff` & `.zenodo.json`) and pending author fields checklist.
 - `zenodo/`: Local Zenodo REST API deposit drafts (`ZENODO_SOFTWARE_DEPOSIT_DRAFT.json`, `ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json`, `ZENODO_MANUSCRIPT_REPRODUCIBILITY_DEPOSIT_DRAFT.json`), `PENDING_AUTHOR_FIELDS.json`, and automated validator `validate_zenodo_and_cff.py`.
 - `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `CITATION.cff`, `.zenodo.json`.
+
+## Acknowledgments
+
+We thank the [AutoDock Vina](https://github.com/ccsb-scripps/AutoDock-Vina), [Vinardo](https://github.com/rquiroga7/vinardo), [GNINA](https://github.com/gnina/gnina), [RDKit](https://github.com/rdkit/rdkit), and [PoseBusters](https://github.com/maabuu/posebusters) authors, as well as the developers of ChemPLP, for their foundational contributions to empirical scoring functions, pose validation, and open-source molecular docking. We also thank the [wwPDB](https://www.wwpdb.org) team and structural depositors for open crystallographic archives, and the Barcelona Supercomputing Center (BSC-CNS, MareNostrum 5) and TÜBİTAK ULAKBİM (TRUBA) for high-performance computing resources.
