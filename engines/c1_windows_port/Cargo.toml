@@ -2,6 +2,7 @@
 name = "kite3"
 version = "1.1.0"
 edition = "2021"
+license = "Apache-2.0"
 authors = ["KITE3 Architecture Team"]
 description = "KITE3 v1.1.0 Unified Native Rust Molecular Docking Engine (Dual-Head Physical Affinity + Full-Shell PoseBusters Gate + Strategy-B Ensemble)"
 

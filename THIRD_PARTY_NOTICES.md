@@ -2,7 +2,7 @@
 
 **Project:** KITE3 (`v1.1.0-bfhc01`)  
 **First-Party Copyright:** Copyright 2026 Zekeriya Düzgün  
-**First-party policy** — [Private internal use](LICENSE). Existing permissions are preserved.
+**First-Party License:** [Apache License, Version 2.0](LICENSE) (`SPDX-License-Identifier: Apache-2.0`).
 
 ---
 

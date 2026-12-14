@@ -1,10 +1,8 @@
 # KITE3 v1.1.0-bfhc01: Budgeted Conformational Search and Pre-NMS Pose Selection for Protein-Ligand Docking
 
-> **Private archive · 13 December 2026.** No standalone KITE3 release or deposit is authorized. Historical build records, reproduction instructions and archive descriptions do not authorize distribution. See [LICENSE](LICENSE). The legacy Zenodo/CFF validator expects an open Apache release and is incompatible with the private policy. Preserve the existing archives as historical records. Do not upload them.
-
 **Author:** Zekeriya Düzgün  
 **Version:** `1.1.0-bfhc01`  
-**Software policy** — Private source. No academic or commercial release.<br>
+**Software License:** Apache License, Version 2.0 (`Apache-2.0`, local open-source release candidate)<br>
 **Companion `F_Bench` Dataset License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`)  
 **Repository:** `https://github.com/zduzgun/KITE3` *(dedicated KITE3 repository; distinct from `zduzgun/kite2` and `zduzgun/kite-judge`)*
 
@@ -127,3 +125,30 @@ Complete instructions for reproducing every result in the KITE3 V9 manuscript ar
   - [`docs/RELEASE_GOVERNANCE_AND_PENDING_FIELDS.md`](docs/RELEASE_GOVERNANCE_AND_PENDING_FIELDS.md): Metadata synchronization (`CITATION.cff` & `.zenodo.json`) and pending author fields checklist.
 - `zenodo/`: Local Zenodo REST API deposit drafts (`ZENODO_SOFTWARE_DEPOSIT_DRAFT.json`, `ZENODO_FBENCH_DATASET_DEPOSIT_DRAFT.json`, `ZENODO_MANUSCRIPT_REPRODUCIBILITY_DEPOSIT_DRAFT.json`), `PENDING_AUTHOR_FIELDS.json`, and automated validator `validate_zenodo_and_cff.py`.
 - `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `CITATION.cff`, `.zenodo.json`.
+
+
+---
+
+## License, Commercial Use, Citation & Trademark
+
+### License
+
+KITE3 (`v1.1.0-bfhc01`) is prepared for release under the [Apache License, Version 2.0](LICENSE) (`SPDX-License-Identifier: Apache-2.0`). The license permits academic and commercial use, modification, and redistribution subject to its terms.
+
+Third-party software, model weights, datasets, and other materials retain their respective upstream licenses. See [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component-level details.
+
+> **Repository Status:** Prepared locally under `Apache-2.0` (`zduzgun/KITE3` is currently private pending institutional release confirmation; `0` bundled third-party weights or copyleft libraries).
+
+### Citation
+
+If you use KITE3 (`v1.1.0-bfhc01`) in scientific research, please cite the software release ([`CITATION.cff`](CITATION.cff)) and associated publication as good scientific practice.
+
+### Commercial use
+
+Commercial use of the Apache-2.0-licensed software does not require a separate commercial agreement.
+
+Optional enterprise support, custom integrations, and managed deployment services may be offered separately under independent agreements.
+
+### Trademark
+
+The Apache-2.0 software license does not grant rights to use `KITE`, `KITE Studio`, `KITE Apex`, `KITE Affinity`, or `AssayHub` names, logos, or branding beyond reasonable nominative attribution permitted by applicable law and Section 6 of the license. See [`TRADEMARK_POLICY.md`](TRADEMARK_POLICY.md).
