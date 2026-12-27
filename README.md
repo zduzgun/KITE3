@@ -1,6 +1,6 @@
 # KITE3 v1.1.0-bfhc01: Budgeted Conformational Search and Pre-NMS Pose Selection for Protein-Ligand Docking
 
-> **Private archive · 13 December 2026.** No standalone KITE3 release or deposit is authorized. Historical build records, reproduction instructions and archive descriptions do not authorize distribution. See [LICENSE](LICENSE). The legacy Zenodo/CFF validator expects an open Apache release and is incompatible with the private policy. Preserve the existing archives as historical records. Do not upload them.
+> **Public source repository.** [KITE3](https://github.com/zduzgun/KITE3) became public on 27 December 2026. See [LICENSE](LICENSE) for the source terms. The 13 December 2026 hold on standalone releases and Zenodo deposits remains in effect. Preserve the historical archives. Do not upload them. Build records and the legacy Zenodo/CFF validator do not authorize a release.
 
 **Author:** Zekeriya Düzgün  
 **Version:** `1.1.0-bfhc01`  
